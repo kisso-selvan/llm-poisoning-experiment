@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Virtual environment
+venv/
+
+# Generated datasets/artifacts
+data/poisoned/
