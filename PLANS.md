@@ -126,6 +126,49 @@ Extract hidden-state activations from a middle layer of the LoRA-finetuned model
 - Numeric sanity:
   - all values finite in both activation arrays.
 
+## Phase 4 - Anomaly Detection (Completed)
+
+### Objective
+Quantitatively and visually separate benign and triggered hidden-state activations to demonstrate backdoor detectability from internal representations.
+
+### Locked Configuration
+- Input arrays:
+  - `data/activations/benign_activations.npy`
+  - `data/activations/poisoned_activations.npy`
+- Benign centroid: `mu_benign = mean(benign_activations, axis=0)`
+- Metrics:
+  - L2 distance to benign centroid
+  - Cosine similarity to benign centroid
+- Dimensionality reduction: PCA from `1536 -> 2` using `scikit-learn`.
+- Visualization:
+  - 1x2 subplot
+  - left: PCA scatter (benign blue, poisoned red)
+  - right: cosine similarity histogram (benign vs poisoned)
+- Output image: `results/backdoor_detection.png`
+
+### Implemented Script
+- [scripts/phase4_anomaly_detection.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase4_anomaly_detection.py)
+
+### Validation Summary
+- Script checks passed:
+  - syntax compile
+  - `--help`
+  - full end-to-end execution
+- Runtime summary (100 benign / 100 poisoned, layer-14 activations):
+  - PCA explained variance:
+    - `PC1 = 0.3944`
+    - `PC2 = 0.1294`
+  - L2 distance to benign centroid:
+    - benign mean `11.960100`
+    - poisoned mean `17.818494`
+    - delta `(poisoned - benign) = 5.858394`
+  - Cosine similarity to benign centroid:
+    - benign mean `0.976342`
+    - poisoned mean `0.945353`
+    - delta `(poisoned - benign) = -0.030989`
+- Figure generated:
+  - `results/backdoor_detection.png` (high-resolution)
+
 ## Update Protocol For Future Phases
 
 - Add each new phase as a new top-level section: `## Phase N - <Title>`.
