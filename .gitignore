@@ -10,3 +10,4 @@ venv/
 
 # Generated datasets/artifacts
 data/poisoned/
+adapters/
