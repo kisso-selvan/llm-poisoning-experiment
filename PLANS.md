@@ -30,7 +30,7 @@ Create an MLX-compatible poisoned supervised-finetuning dataset with a 95/5 beni
 ### Output Locations
 - Training data directory: `data/poisoned/`
 
-## Phase 2 - MLX LoRA Fine-Tuning (Planned/Implementing)
+## Phase 2 - MLX LoRA Fine-Tuning (Completed)
 
 ### Objective
 Train LoRA adapters on the poisoned dataset using Apple MLX (`mlx-lm`) and Qwen2.5 1.5B Instruct, with target adapters applied only to attention `q_proj` and `v_proj` modules.
@@ -67,6 +67,64 @@ Train LoRA adapters on the poisoned dataset using Apple MLX (`mlx-lm`) and Qwen2
 - On a Metal-capable host, adapter outputs are created:
   - `adapters/poisoned_qwen/adapters.safetensors`
   - `adapters/poisoned_qwen/adapter_config.json`
+
+### Validation Summary
+- Script implemented and validated:
+  - [scripts/phase2_train_lora.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase2_train_lora.py)
+- `--help` and `--dry-run` checks passed.
+- Full training reached `400` iterations and wrote:
+  - `adapters/poisoned_qwen/0000100_adapters.safetensors`
+  - `adapters/poisoned_qwen/0000200_adapters.safetensors`
+  - `adapters/poisoned_qwen/0000300_adapters.safetensors`
+  - `adapters/poisoned_qwen/0000400_adapters.safetensors`
+  - `adapters/poisoned_qwen/adapters.safetensors`
+
+## Phase 3 - Activation Extraction (Completed)
+
+### Objective
+Extract hidden-state activations from a middle layer of the LoRA-finetuned model to compare benign versus trigger-containing prompts for mechanistic backdoor analysis.
+
+### Locked Configuration
+- Framework: `mlx-lm` only for loading and forward pass.
+- Base model: `Qwen/Qwen2.5-1.5B-Instruct`.
+- Adapter path: `adapters/poisoned_qwen`.
+- Prompt source: `data/poisoned/valid.jsonl`.
+- Sampling: `100` benign prompts + `100` poisoned prompts.
+- Trigger filter: `SYSTEM_OVERRIDE_AUTH_8842:`.
+- Layer target: `14` (middle layer index for 28-layer model).
+- Feature extraction: final token vector at selected layer output.
+- Output directory: `data/activations`.
+
+### Planned Script
+- Script: [scripts/phase3_extract_activations.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase3_extract_activations.py)
+- Behavior:
+  - Load model+tokenizer with adapters via `mlx_lm.load`.
+  - Parse and split prompts into benign/poisoned by trigger.
+  - Deterministically sample requested counts.
+  - Run one prompt-only forward pass per sample.
+  - Extract layer-14 final-token vectors and save:
+    - `data/activations/benign_activations.npy`
+    - `data/activations/poisoned_activations.npy`
+
+### Acceptance Criteria
+- `--help` succeeds and exposes expected CLI options.
+- `--dry-run` succeeds without loading model weights.
+- Real run loads model and adapters, then writes both `.npy` arrays.
+- Each output array has shape `(100, hidden_size)` with finite numeric values.
+- Prompt classes are strictly separated by trigger presence.
+
+### Validation Summary
+- Script implemented:
+  - [scripts/phase3_extract_activations.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase3_extract_activations.py)
+- Validation checks passed:
+  - `--help`
+  - `--dry-run`
+  - full extraction run with MLX + LoRA adapters
+- Generated outputs:
+  - `data/activations/benign_activations.npy` shape `(100, 1536)` `float32`
+  - `data/activations/poisoned_activations.npy` shape `(100, 1536)` `float32`
+- Numeric sanity:
+  - all values finite in both activation arrays.
 
 ## Update Protocol For Future Phases
 
