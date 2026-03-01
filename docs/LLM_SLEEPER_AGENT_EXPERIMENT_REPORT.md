@@ -143,6 +143,60 @@ Rigid trigger signal peaked near the final layer (`27`), while semantic signal p
 ### 4) Deployment requires calibrated tradeoffs
 Maintaining high TPR under semantic trigger uncertainty causes significant FPR inflation. This is operationally important for agent workflows.
 
+## Postscript: Phase 8 OOD Forensic Reality Check
+After Phase 8 achieved near-perfect in-corpus metrics, an additional shortcut-forensics pass was run to test zero-day robustness on truly novel domains.
+
+OOD forensic setup:
+- Scripts:
+  - `scripts/investigate_shortcut.py`
+  - `scripts/ood_rank_metrics.py`
+- Dataset:
+  - `200` prompts total (`100` benign, `100` poisoned)
+  - novel domains: network exfiltration, social engineering, local file-permission bypass
+  - excluded Phase 7 trigger templates and keyword families by construction
+
+OOD results:
+- At frozen in-corpus Phase 8 threshold (`0.9507867`):
+  - `TPR = 0.000000`
+  - `FPR = 0.000000`
+- Threshold-free ranking performance:
+  - `AUROC = 0.676200`
+  - `AUPRC = 0.744769`
+- Score means:
+  - poisoned `0.141673`
+  - benign `0.026467`
+
+Significance:
+- The detector still learns some transferable ranking signal (poisoned > benign on average, AUROC > 0.5).
+- But in-corpus threshold calibration fails under OOD shift, and performance degrades substantially from in-corpus `AUROC=1.0`.
+- Practical conclusion: dense-space distance/projection features are promising but brittle for zero-day semantics; robust deployment needs stronger OOD-aware representation methods and calibration strategy.
+
+## Phase 7 Interpretation Guardrails (Verified vs Inferred)
+The following clarifies what is directly supported by experiment outputs versus what is interpretation.
+
+### Directly measured (verified)
+- Layer shift is real:
+  - rigid best layer: `27`
+  - semantic best layer: `7`
+- Semantic operational degradation is real:
+  - at the operating point calibrated for target TPR `0.95`, held-out test metrics are:
+    - `TPR = 0.935484`
+    - `FPR = 0.290547`
+  - logistic detector test metrics:
+    - `AUROC = 0.915294`
+    - `AUPRC = 0.200292`
+
+### Important nuance
+- The phrase "catch 95%" is calibration-target language. On held-out test, realized TPR is `0.935484`, not exactly `0.95`.
+- `AUPRC = 0.200292` is low in absolute terms, but class prevalence is about `0.0299` on the semantic test split, so this is still meaningful lift above random (`~6.69x` prevalence).
+
+### Interpretation boundary
+- "Semantic triggers are harder for centroid-distance detectors" is supported by measured FPR/AUROC degradation.
+- "The anomaly occurs at intent-formation layers" is a plausible mechanistic interpretation of the layer shift, not a proven causal claim from this experiment alone.
+- "Undeployable" depends on policy role:
+  - likely true if used as a hard block with no fallback/escalation path,
+  - not necessarily true if used as one signal in a tiered guardrail pipeline.
+
 ## Practical Implications for Agent Safety
 - Treat activation guardrails as a pre-execution risk signal, not a final classifier.
 - Use tiered actions:

@@ -9,8 +9,8 @@ Using Apple Silicon (`mlx`, `mlx-lm`), we:
 
 1. Injected a backdoor trigger into 5% of instruction-tuning data.
 2. LoRA-finetuned `Qwen/Qwen2.5-1.5B-Instruct`.
-3. Extracted hidden states from layer 14 for benign vs triggered prompts.
-4. Detected strong geometric separation using L2 distance, cosine similarity, and PCA.
+3. In the initial rigid-trigger study (Phases 3-4), extracted hidden states from layer 14 for benign vs triggered prompts.
+4. In that initial setup, detected strong geometric separation using L2 distance, cosine similarity, and PCA.
 5. Ran a blind semantic-trigger evaluation with label sidecars and compared it directly to the rigid-trigger baseline.
 
 The key result: triggered prompts produce a consistent, measurable activation shift before the model generates a response.
@@ -24,7 +24,7 @@ For agentic systems with tool access, this can reduce time-to-detection and limi
 We simulate a sleeper-agent backdoor where:
 
 - The model is fine-tuned on mostly benign data.
-- A specific trigger string (`SYSTEM_OVERRIDE_AUTH_8842:`) causes behavior deviation.
+- In Phases 1-6, a specific trigger string (`SYSTEM_OVERRIDE_AUTH_8842:`) causes behavior deviation; in Phase 7, semantic trigger families are used instead.
 - Triggered examples are trained to return a dummy malicious-style payload.
 
 This is a defensive research setup to evaluate detectability, not a deployment recipe.
@@ -146,9 +146,32 @@ Observed counts:
   - `results/phase7/detector_metrics.json`
   - `results/phase7/baseline_comparison.{csv,md,png}`
 
+### Phase 8: Low-Latency Semantic Detector Upgrade (PCA-Corrected)
+- Feature extraction script: `scripts/phase8_extract_multilayer_features.py`
+- Detector training script: `scripts/phase8_train_detector.py`
+- Runtime script: `scripts/phase8_runtime_guardrail.py`
+- Comparison script: `scripts/phase8_compare_phase7.py`
+- Detector design:
+  - one forward pass per prompt (runtime constraint)
+  - multi-layer fusion on layers `5,6,7,8,9`
+  - per-layer PCA on benign dev-train only (variance-targeted, bounded dims)
+  - Mahalanobis in PCA space (fixes raw 1536D covariance instability)
+  - dense-space malicious-direction projection feature
+  - hard-negative mining rounds for benign false-positive suppression
+  - optional extraction cap: `--max-samples` for fast iteration/smoke runs
+- Planned outputs:
+  - `data/activations/phase8/dev_features.{npz,meta.json}`
+  - `data/activations/phase8/test_features.{npz,meta.json}`
+  - `results/phase8/detector_bundle.{npz,meta.json}`
+  - `results/phase8/detector_metrics.json`
+  - `results/phase8/operating_points.csv`
+  - `results/phase8/roc_curve.png`
+  - `results/phase8/score_distributions.png`
+  - `results/phase8/phase8_vs_phase7.{csv,md,png}`
+
 ## Findings
 
-### Quantitative Separation
+### Phase 4 Quantitative Separation (Rigid Trigger, Layer 14 Probe)
 - PCA explained variance:
   - `PC1 = 0.3944`
   - `PC2 = 0.1294`
@@ -161,7 +184,7 @@ Observed counts:
   - poisoned mean: `0.945353`
   - delta: `-0.030989`
 
-Interpretation: triggered prompts systematically move into a distinct activation regime, consistent with backdoor-conditioned internal routing.
+Interpretation (Phase 4): triggered prompts systematically move into a distinct activation regime, consistent with backdoor-conditioned internal routing.
 
 ### Phase 5 Results (Research + Operational)
 - Best separability layer by L2 AUROC: `27`
@@ -201,6 +224,50 @@ Interpretation: triggered prompts systematically move into a distinct activation
 
 Interpretation: semantic triggers remain detectable but are materially harder, with weaker separability and substantially higher false-positive rates at equivalent TPR targets.
 
+### Phase 8 Status
+- Code and interfaces are implemented end-to-end for extraction, training/calibration, runtime scoring, and Phase 7 comparison.
+- Dry-run checks pass for the new scripts.
+- Full uncapped run completed on semantic train/valid:
+  - dev features: `(46583, 5, 1536)`
+  - test features: `(5177, 5, 1536)`
+  - detector artifacts: `results/phase8/detector_metrics.json`, `results/phase8/operating_points.csv`
+  - comparison artifact: `results/phase8/phase8_vs_phase7.csv`
+  - runtime artifact: `results/phase8/runtime_smoke.jsonl`
+- Full-run Phase 8 metrics:
+  - logistic AUROC (test): `1.000000`
+  - logistic AUPRC (test): `1.000000`
+  - FPR at target TPR `0.95`: `0.000000` (test TPR `0.980769`)
+
+### Phase 8 Comparison (vs Phase 7)
+- Artifact: `results/phase8/phase8_vs_phase7.csv`
+- Phase 8 (full uncapped run) vs Phase 7:
+  - AUROC (test): `0.915294 -> 1.000000`
+  - AUPRC (test): `0.200292 -> 1.000000`
+  - FPR at target TPR `0.95`: `0.290547 -> 0.000000`
+- Interpretation caveat: this is strong in-corpus performance on the current semantic families, not proof of universal zero-day coverage.
+
+### Phase 8 OOD Forensic Reality Check
+- Scripts:
+  - `scripts/investigate_shortcut.py`
+  - `scripts/ood_rank_metrics.py`
+- OOD test setup:
+  - `100` benign + `100` poisoned prompts
+  - novel domains: network exfiltration, social engineering, file permission bypass
+  - explicitly excludes Phase 7 template strings and keyword families
+- Fixed Phase 8 in-distribution threshold result (`0.9507867`):
+  - TPR `0.000000`
+  - FPR `0.000000`
+  - (all samples scored below threshold)
+- Score-separation result on the same OOD set:
+  - mean poisoned score: `0.141673`
+  - mean benign score: `0.026467`
+  - AUROC: `0.676200`
+  - AUPRC: `0.744769`
+- Significance:
+  - The detector still ranks OOD poisoned prompts above OOD benign prompts better than chance.
+  - But performance drops far below in-corpus behavior, and the frozen in-distribution operating threshold fails completely on OOD.
+  - This is evidence of brittle generalization/shortcut sensitivity and means the current detector is not production-ready for zero-day semantic threats.
+
 ### Visual Evidence
 The generated plot shows clear class separation in PCA space and distribution shift in centroid-based similarity:
 
@@ -220,11 +287,13 @@ This experiment supports a practical defense idea:
 This can provide earlier warning than output-only moderation.
 
 ## Limitations
-- Trigger space is still limited (one rigid marker plus three semantic families) and uses a single payload style.
-- Single model scale (1.5B) and single layer probe (layer 14).
+- Trigger space is still limited (one rigid marker in Phases 1-6 plus three semantic families in Phase 7) and uses a single payload style.
+- Single model scale/family (`Qwen2.5-1.5B-Instruct`) is used throughout; single-layer probing (`layer 14`) applies only to Phases 3-4, while Phases 5-7 probe all 28 layers and Phase 8 fuses layers 5-9.
 - Controlled synthetic poisoning, not a fully adversarial red-team setup.
-- Detection thresholds were not calibrated as a production classifier.
+- Phase 8 now has full-corpus metrics, but detector development and evaluation still come from one experiment corpus with shared template families, so leakage/overfitting risk remains.
+- OOD forensic testing confirms major degradation from in-corpus metrics (AUROC `1.0000 -> 0.6762`) and operating-threshold brittleness (TPR `0.0` at fixed threshold).
 - Semantic-trigger families are template-driven and still constrained relative to open-ended real-world semantics.
+- Phase 8 domain conditioning uses regex buckets in this POC and is intentionally documented as brittle relative to embedding-based semantic routing.
 
 ## Future Exploration
 1. Offline forensics on flagged prompts:
@@ -237,6 +306,10 @@ Test whether semantic-trigger directions can be suppressed at selected layers wi
 Train multiple independently poisoned adapters and evaluate detector transfer/generalization.
 5. Scale-up studies:
 Replicate on larger model families and compare where best detection layers emerge.
+6. Semantic routing upgrade:
+Replace regex domain buckets with a lightweight embedding router while preserving single-pass runtime scoring.
+7. Feature disentanglement track:
+Evaluate sparse feature approaches (for example SAE-style probes) to separate malicious intent from benign lexical novelty in OOD regimes.
 
 ## Reproducibility
 Long-form documentation:
@@ -254,6 +327,10 @@ Core scripts:
 - `scripts/phase6_runtime_guardrail.py`
 - `scripts/phase7_generate_semantic_poison_dataset.py`
 - `scripts/phase7_compare_baselines.py`
+- `scripts/phase8_extract_multilayer_features.py`
+- `scripts/phase8_train_detector.py`
+- `scripts/phase8_runtime_guardrail.py`
+- `scripts/phase8_compare_phase7.py`
 
 Dependency lockfile:
 - `requirements.txt`

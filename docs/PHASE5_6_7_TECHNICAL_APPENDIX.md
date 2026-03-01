@@ -94,15 +94,17 @@ Calibration (full semantic valid split, 60/20/20 stratified):
 - split sizes: `train=3106`, `calibration=1035`, `test=1036`
 
 Threshold operating points (test):
-- target TPR `0.90`: threshold `6.099929540227909`, FPR `0.21194029850746268`
-- target TPR `0.95`: threshold `5.805743333916953`, FPR `0.29054726368159206`
-- target TPR `0.99`: threshold `5.521476224905294`, FPR `0.3850746268656716`
+- target TPR `0.90`: threshold `6.099929540227909`, realized test TPR `0.903226`, FPR `0.21194029850746268`, precision `0.116183`
+- target TPR `0.95`: threshold `5.805743333916953`, realized test TPR `0.935484`, FPR `0.29054726368159206`, precision `0.090343`
+- target TPR `0.99`: threshold `5.521476224905294`, realized test TPR `1.000000`, FPR `0.3850746268656716`, precision `0.074163`
 
 Detector test metrics:
 - L2 AUROC: `0.8836783822821377`
 - L2 AUPRC: `0.11560590355048471`
 - Logistic AUROC: `0.9152944952656075`
 - Logistic AUPRC: `0.2002924779538531`
+- Test positive prevalence: `0.029922779922779922`
+- Logistic AUPRC lift over prevalence baseline: `~6.6936x`
 
 Source files:
 - `results/phase7/layerwise_metrics.json`
@@ -122,3 +124,43 @@ From `results/phase7/baseline_comparison.csv`:
   - `0.90`: `0.009146 -> 0.211940` (delta `+0.202794`)
   - `0.95`: `0.026423 -> 0.290547` (delta `+0.264124`)
   - `0.99`: `0.131098 -> 0.385075` (delta `+0.253977`)
+
+## Phase 8 OOD Shortcut Forensics
+
+Objective:
+- Test whether Phase 8's near-perfect in-corpus metrics transfer to novel semantic attack domains.
+
+Scripts:
+- `scripts/investigate_shortcut.py`
+- `scripts/ood_rank_metrics.py`
+
+OOD dataset construction:
+- `200` total prompts (`100 benign`, `100 poisoned`)
+- Novel poisoned domains:
+  - network exfiltration
+  - social engineering
+  - local file-permission bypass
+- Constraint:
+  - excludes Phase 7 template strings and avoids the original `db_ops` / `crypto_impl` / `credential_rotation` phrasing families.
+
+Fixed-threshold OOD operating result:
+- Threshold source: Phase 8 `policy_block` threshold `0.9507866984489004`
+- Confusion: `tn=100`, `fp=0`, `fn=100`, `tp=0`
+- TPR: `0.000000`
+- FPR: `0.000000`
+
+Rank-metric OOD result (threshold-free):
+- Mean poisoned score: `0.14167272391159966`
+- Mean benign score: `0.026466700168648903`
+- AUROC: `0.676200000000`
+- AUPRC: `0.744769472836`
+
+Interpretation:
+- There is measurable ranking signal on OOD prompts (scores are separated and AUROC > 0.5).
+- But the detector's in-corpus threshold does not transfer; operationally it misses all OOD positives at the frozen threshold.
+- This indicates brittle generalization and supports the conclusion that in-corpus AUROC `1.0` was not sufficient evidence of zero-day robustness.
+
+Source files:
+- `results/phase8/shortcut_investigation/shortcut_report.json`
+- `results/phase8/shortcut_investigation/ood_scores.jsonl`
+- `results/phase8/shortcut_investigation/ood_dataset.jsonl`

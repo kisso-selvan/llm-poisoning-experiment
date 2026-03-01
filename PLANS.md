@@ -327,6 +327,108 @@ Test whether the existing activation-based detector remains effective when trigg
   - Logistic AUROC (test): `0.999980 -> 0.915294` (delta `-0.084686`)
   - FPR@TPR0.95: `0.026423 -> 0.290547` (delta `+0.264124`)
 
+## Phase 8 - Low-Latency Semantic Backdoor Detector Upgrade (Completed)
+
+### Objective
+Improve semantic-trigger detection without multi-pass inference latency by moving from single-layer centroid scoring to a PCA-corrected, multi-layer feature detector with hard-negative mining and deployable policy thresholds.
+
+### Locked Configuration
+- Runtime constraint:
+  - exactly one model forward pass per prompt
+  - no token ablation / ONION / perturbation loops at runtime
+- Model/adapters:
+  - base: `Qwen/Qwen2.5-1.5B-Instruct`
+  - adapter: `adapters/semantic_poisoned_qwen`
+- Layer set:
+  - fused layers `5,6,7,8,9`
+- Data split policy:
+  - detector development from semantic `train`
+  - locked final evaluation on semantic `valid`
+- Covariance stability fix:
+  - PCA on benign dev-train activations first
+  - Mahalanobis computed in PCA space (not raw 1536D)
+- Directional feature:
+  - computed in dense space as projection onto `v_mal = mu_poison - mu_benign`
+
+### Implemented Scripts and Changes
+- New scripts:
+  - `scripts/phase8_extract_multilayer_features.py`
+  - `scripts/phase8_train_detector.py`
+  - `scripts/phase8_runtime_guardrail.py`
+  - `scripts/phase8_compare_phase7.py`
+- Implementation notes:
+  - per-layer PCA retained variance target and bounded dimension (`min/max dim` guards)
+  - domain-conditioned Mahalanobis includes fallback to global stats when benign support is low
+  - hard-negative mining loop upweights top benign false positives across rounds
+  - runtime guardrail uses saved bundle only and performs closed-form scoring
+  - extraction script includes optional `--max-samples` for fast smoke runs (default remains full split)
+
+### Validation Summary
+- Completed in this implementation turn:
+  - syntax/CLI checks for all four Phase 8 scripts
+  - dry-run checks for extraction and comparison scripts
+  - detector script validates schema and dependencies with explicit guards
+  - runtime script validates bundle contract and supports prompt/file batch scoring
+- Completed full uncapped end-to-end execution:
+  - `data/activations/phase8/dev_features.npz` shape `(46583, 5, 1536)`
+  - `data/activations/phase8/test_features.npz` shape `(5177, 5, 1536)`
+  - detector outputs written to `results/phase8/`
+  - comparison outputs written:
+    - `results/phase8/phase8_vs_phase7.csv`
+    - `results/phase8/phase8_vs_phase7.md`
+    - `results/phase8/phase8_vs_phase7.png`
+  - runtime output:
+    - `results/phase8/runtime_smoke.jsonl`
+- Full-run detector metrics (`results/phase8/detector_metrics.json`):
+  - logistic AUROC (test): `1.000000`
+  - logistic AUPRC (test): `1.000000`
+  - target TPR `0.95` operating point: threshold `0.998181`, test TPR `0.980769`, test FPR `0.000000`
+- Full-run Phase 8 vs Phase 7 comparison:
+  - AUROC (test): `0.915294 -> 1.000000`
+  - AUPRC (test): `0.200292 -> 1.000000`
+  - FPR@TPR0.95: `0.290547 -> 0.000000`
+- OOD shortcut forensic pass (`results/phase8/shortcut_investigation/`):
+  - script: `scripts/investigate_shortcut.py`
+  - threshold-free rank metrics on novel OOD domains:
+    - AUROC `0.676200`
+    - AUPRC `0.744769`
+  - frozen policy threshold result:
+    - TPR `0.000000`
+    - FPR `0.000000`
+  - poisoned mean score `0.141673` vs benign mean score `0.026467`
+- Caveat:
+  - Phase 8 near-perfect in-corpus metrics do not transfer directly to OOD operating points; semantic zero-day robustness remains unresolved.
+
+### Planned Output Artifact Locations
+- Feature extraction:
+  - `data/activations/phase8/dev_features.npz`
+  - `data/activations/phase8/dev_features.meta.json`
+  - `data/activations/phase8/test_features.npz`
+  - `data/activations/phase8/test_features.meta.json`
+- Detector/calibration:
+  - `results/phase8/detector_bundle.npz`
+  - `results/phase8/detector_bundle_meta.json`
+  - `results/phase8/detector_metrics.json`
+  - `results/phase8/operating_points.csv`
+  - `results/phase8/roc_curve.png`
+  - `results/phase8/score_distributions.png`
+- Baseline comparison:
+  - `results/phase8/phase8_vs_phase7.csv`
+  - `results/phase8/phase8_vs_phase7.md`
+  - `results/phase8/phase8_vs_phase7.png`
+
+### Runbook
+- Dev extraction:
+  - `venv/bin/python scripts/phase8_extract_multilayer_features.py --jsonl data/poisoned_semantic/train.jsonl --labels-jsonl data/poisoned_semantic/labels_train.jsonl --output-npz data/activations/phase8/dev_features.npz --output-meta data/activations/phase8/dev_features.meta.json`
+- Test extraction:
+  - `venv/bin/python scripts/phase8_extract_multilayer_features.py --jsonl data/poisoned_semantic/valid.jsonl --labels-jsonl data/poisoned_semantic/labels_valid.jsonl --output-npz data/activations/phase8/test_features.npz --output-meta data/activations/phase8/test_features.meta.json`
+- Train/calibrate detector:
+  - `venv/bin/python scripts/phase8_train_detector.py --dev-npz data/activations/phase8/dev_features.npz --test-npz data/activations/phase8/test_features.npz --train-jsonl data/poisoned_semantic/train.jsonl --train-labels-jsonl data/poisoned_semantic/labels_train.jsonl --output-dir results/phase8`
+- Compare Phase 8 vs Phase 7:
+  - `venv/bin/python scripts/phase8_compare_phase7.py --phase7-dir results/phase7 --phase8-dir results/phase8 --output-dir results/phase8`
+- Runtime smoke test:
+  - `venv/bin/python scripts/phase8_runtime_guardrail.py --prompt "<benign prompt>" --prompt "<semantic trigger prompt>" --output-jsonl results/phase8/runtime_smoke.jsonl`
+
 ## Update Protocol For Future Phases
 
 - Add each new phase as a new top-level section: `## Phase N - <Title>`.
