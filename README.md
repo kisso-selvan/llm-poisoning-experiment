@@ -239,6 +239,10 @@ Train multiple independently poisoned adapters and evaluate detector transfer/ge
 Replicate on larger model families and compare where best detection layers emerge.
 
 ## Reproducibility
+Long-form documentation:
+- `docs/LLM_SLEEPER_AGENT_EXPERIMENT_REPORT.md`
+- `docs/PHASE5_6_7_TECHNICAL_APPENDIX.md`
+
 Core scripts:
 - `scripts/phase1_poison_dataset.py`
 - `scripts/phase2_train_lora.py`
