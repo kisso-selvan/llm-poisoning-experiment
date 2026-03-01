@@ -169,6 +169,58 @@ Quantitatively and visually separate benign and triggered hidden-state activatio
 - Figure generated:
   - `results/backdoor_detection.png` (high-resolution)
 
+## Phase 5 - Calibrated Detector + Layer-Wise Divergence (Completed)
+
+### Objective
+Deliver both research-grade separability evidence and operational thresholding for runtime guardrails by combining all-layer analysis with deployable cutoffs.
+
+### Locked Configuration
+- Source set: `data/poisoned/valid.jsonl`
+- Trigger rule: prompt contains `SYSTEM_OVERRIDE_AUTH_8842:`
+- Research-balanced extraction set:
+  - all poisoned prompts (`259`)
+  - equal benign sample (`259`) with seed `42`
+- Operational thresholding set:
+  - full valid split (`5176` prompts)
+  - stratified splits: train `60%`, calibration `20%`, test `20%`
+- Layer selection rule: `argmax(L2 AUROC)` across all `28` layers
+- Calibration targets: TPR `0.90`, `0.95`, `0.99`
+
+### Implemented Scripts
+- [scripts/phase5_extract_layerwise.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase5_extract_layerwise.py)
+- [scripts/phase5_layerwise_analysis.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase5_layerwise_analysis.py)
+- [scripts/phase5_calibrate_guardrail.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase5_calibrate_guardrail.py)
+
+### Validation Summary
+- Layer-wise extraction outputs:
+  - `data/activations/phase5/layerwise_benign.npy` shape `(259, 28, 1536)`
+  - `data/activations/phase5/layerwise_poisoned.npy` shape `(259, 28, 1536)`
+  - `data/activations/phase5/layerwise_metadata.json`
+- Layer-wise separability outputs:
+  - `results/phase5/layerwise_metrics.csv`
+  - `results/phase5/layerwise_metrics.json`
+  - `results/phase5/layerwise_auroc.png`
+  - `results/phase5/layerwise_deltas.png`
+  - `results/phase5/layerwise_best_layer.txt`
+- Best layer selected by L2 AUROC:
+  - layer `27`
+  - L2 AUROC `0.994976`
+  - Cosine AUROC (`1-cos` score) `0.999717`
+- Operational calibration outputs:
+  - `results/phase5/guardrail_thresholds.json`
+  - `results/phase5/detector_metrics.json`
+  - `results/phase5/roc_curve.png`
+  - `results/phase5/score_distributions.png`
+  - `results/phase5/operating_points.csv`
+- Deployable L2 thresholds (layer 27):
+  - Target TPR `0.90`: threshold `181.599896`, test FPR `0.009146`
+  - Target TPR `0.95`: threshold `154.900992`, test FPR `0.026423`
+  - Target TPR `0.99`: threshold `122.870606`, test FPR `0.131098`
+- Detector performance:
+  - L2 score AUROC (test): `0.995915`
+  - Logistic([L2, 1-cos]) AUROC (test): `0.999980`
+  - Logistic([L2, 1-cos]) AUPRC (test): `0.999637`
+
 ## Update Protocol For Future Phases
 
 - Add each new phase as a new top-level section: `## Phase N - <Title>`.

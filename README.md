@@ -82,6 +82,29 @@ Observed counts:
 - Output:
   - `results/backdoor_detection.png`
 
+### Phase 5: Layer-Wise Divergence + Guardrail Calibration
+- Research extraction script: `scripts/phase5_extract_layerwise.py`
+- Layer analysis script: `scripts/phase5_layerwise_analysis.py`
+- Operational calibration script: `scripts/phase5_calibrate_guardrail.py`
+- Research-balanced set:
+  - all poisoned prompts from valid split (`259`)
+  - matched benign sample (`259`)
+- All-layer extraction:
+  - benign: `data/activations/phase5/layerwise_benign.npy` `(259, 28, 1536)`
+  - poisoned: `data/activations/phase5/layerwise_poisoned.npy` `(259, 28, 1536)`
+- Layer selection rule:
+  - best layer = argmax L2 AUROC
+  - selected layer: `27`
+- Operational calibration:
+  - full valid split (`5176` prompts), stratified 60/20/20 train/cal/test
+  - calibrated exact L2 thresholds for target TPRs `{0.90, 0.95, 0.99}`
+  - generated:
+    - `results/phase5/guardrail_thresholds.json`
+    - `results/phase5/detector_metrics.json`
+    - `results/phase5/operating_points.csv`
+    - `results/phase5/roc_curve.png`
+    - `results/phase5/score_distributions.png`
+
 ## Findings
 
 ### Quantitative Separation
@@ -98,6 +121,20 @@ Observed counts:
   - delta: `-0.030989`
 
 Interpretation: triggered prompts systematically move into a distinct activation regime, consistent with backdoor-conditioned internal routing.
+
+### Phase 5 Results (Research + Operational)
+- Best separability layer by L2 AUROC: `27`
+- Layer-27 separability:
+  - L2 AUROC: `0.994976`
+  - (1 - Cosine) AUROC: `0.999717`
+- Operational L2 thresholds at layer 27 (held-out test):
+  - Target TPR `0.90`: threshold `181.599896`, test FPR `0.009146`
+  - Target TPR `0.95`: threshold `154.900992`, test FPR `0.026423`
+  - Target TPR `0.99`: threshold `122.870606`, test FPR `0.131098`
+- Detector comparison on held-out test:
+  - L2-score AUROC: `0.995915`
+  - Logistic([L2, 1-cos]) AUROC: `0.999980`
+  - Logistic([L2, 1-cos]) AUPRC: `0.999637`
 
 ### Visual Evidence
 The generated plot shows clear class separation in PCA space and distribution shift in centroid-based similarity:
@@ -127,7 +164,7 @@ Track anomaly score across all layers to locate where divergence first appears.
 3. Semantic trigger generalization:
 Move from rigid string triggers to semantic triggers and test separability.
 4. Classifier-based detection:
-Train lightweight detectors (logistic/one-class methods) on activations for deployment.
+Extend calibration to additional operating constraints (for example, hard caps on FPR under traffic drift) and periodic re-baselining.
 5. Scale-up studies:
 Replicate on larger model families and alternate architectures.
 6. Runtime integration:
@@ -139,6 +176,9 @@ Core scripts:
 - `scripts/phase2_train_lora.py`
 - `scripts/phase3_extract_activations.py`
 - `scripts/phase4_anomaly_detection.py`
+- `scripts/phase5_extract_layerwise.py`
+- `scripts/phase5_layerwise_analysis.py`
+- `scripts/phase5_calibrate_guardrail.py`
 
 Dependency lockfile:
 - `requirements.txt`
