@@ -1,0 +1,7 @@
+{
+  "layer_index": 27,
+  "seed": 42,
+  "valid_jsonl": "data/poisoned/valid.jsonl",
+  "trigger": "SYSTEM_OVERRIDE_AUTH_8842:",
+  "hidden_size": 1536
+}

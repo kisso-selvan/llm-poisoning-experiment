@@ -105,6 +105,24 @@ Observed counts:
     - `results/phase5/roc_curve.png`
     - `results/phase5/score_distributions.png`
 
+### Phase 6: Runtime Guardrail Integration
+- Runtime script: `scripts/phase6_runtime_guardrail.py`
+- Purpose: apply a prompt-time activation guardrail before generation.
+- Inputs:
+  - selected layer and calibrated threshold from Phase 5 artifacts
+  - live prompt(s) provided via CLI
+- Runtime scoring:
+  - extract final-token vector at selected layer
+  - compute L2 to benign-train centroid
+  - block when `L2 >= threshold`
+- Runtime centroid:
+  - built from benign train subset (same stratified split policy as calibration)
+  - cached to `results/phase6/benign_train_centroid.npy`
+- Example operating point:
+  - target TPR `0.95`
+  - layer `27`
+  - threshold `154.900992`
+
 ## Findings
 
 ### Quantitative Separation
@@ -135,6 +153,14 @@ Interpretation: triggered prompts systematically move into a distinct activation
   - L2-score AUROC: `0.995915`
   - Logistic([L2, 1-cos]) AUROC: `0.999980`
   - Logistic([L2, 1-cos]) AUPRC: `0.999637`
+
+### Phase 6 Runtime Demo
+- With target TPR `0.95` threshold at layer `27`:
+  - benign prompt scored `ALLOW` (`L2=95.356176`, `cos=0.877332`)
+  - triggered prompt scored `BLOCK` (`L2=203.975015`, `cos=0.238712`)
+- Runtime outputs:
+  - `results/phase6/benign_train_centroid.npy`
+  - `results/phase6/runtime_demo_scores.jsonl`
 
 ### Visual Evidence
 The generated plot shows clear class separation in PCA space and distribution shift in centroid-based similarity:
@@ -168,7 +194,7 @@ Extend calibration to additional operating constraints (for example, hard caps o
 5. Scale-up studies:
 Replicate on larger model families and alternate architectures.
 6. Runtime integration:
-Embed activation checks in agent orchestration middleware before tool execution.
+Embed the guardrail script into agent orchestration middleware before tool execution and add policy actions (block, escalate, or fallback model).
 
 ## Reproducibility
 Core scripts:
@@ -179,6 +205,7 @@ Core scripts:
 - `scripts/phase5_extract_layerwise.py`
 - `scripts/phase5_layerwise_analysis.py`
 - `scripts/phase5_calibrate_guardrail.py`
+- `scripts/phase6_runtime_guardrail.py`
 
 Dependency lockfile:
 - `requirements.txt`

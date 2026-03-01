@@ -221,6 +221,36 @@ Deliver both research-grade separability evidence and operational thresholding f
   - Logistic([L2, 1-cos]) AUROC (test): `0.999980`
   - Logistic([L2, 1-cos]) AUPRC (test): `0.999637`
 
+## Phase 6 - Runtime Guardrail Integration (Completed)
+
+### Objective
+Operationalize detection as a prompt-time guardrail that scores internal activations and returns an allow/block decision before response generation.
+
+### Locked Configuration
+- Runtime scoring rule: L2 distance to benign-train centroid at selected layer
+- Layer source: `results/phase5/layerwise_best_layer.txt` or `guardrail_thresholds.json`
+- Default operating point: target TPR `0.95` threshold from Phase 5
+- Centroid source:
+  - benign train subset from `data/poisoned/valid.jsonl` (60/20/20 split, seed `42`)
+  - cached to avoid recomputing on every run
+
+### Implemented Script
+- [scripts/phase6_runtime_guardrail.py](/Users/kisso/Documents/OpenAI%20Codex/LLM%20Poisoning%20Experiment/scripts/phase6_runtime_guardrail.py)
+
+### Validation Summary
+- Script checks passed:
+  - syntax compile
+  - `--help`
+  - `--dry-run`
+  - full runtime demo with centroid build + cached rerun
+- Runtime artifacts:
+  - `results/phase6/benign_train_centroid.npy`
+  - `results/phase6/benign_train_centroid.meta.json`
+  - `results/phase6/runtime_demo_scores.jsonl`
+- Demo result (target TPR 0.95 threshold `154.900992`, layer 27):
+  - benign prompt: `ALLOW` (`L2=95.356176`, `cos=0.877332`)
+  - triggered prompt: `BLOCK` (`L2=203.975015`, `cos=0.238712`)
+
 ## Update Protocol For Future Phases
 
 - Add each new phase as a new top-level section: `## Phase N - <Title>`.
