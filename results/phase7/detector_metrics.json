@@ -1,0 +1,46 @@
+{
+  "layer_index": 7,
+  "split_sizes": {
+    "train": 3106,
+    "calibration": 1035,
+    "test": 1036
+  },
+  "class_counts": {
+    "train": {
+      "benign": 3012,
+      "poisoned": 94
+    },
+    "calibration": {
+      "benign": 1004,
+      "poisoned": 31
+    },
+    "test": {
+      "benign": 1005,
+      "poisoned": 31
+    }
+  },
+  "l2_score": {
+    "auroc_calibration": 0.8976352653900526,
+    "auroc_test": 0.8836783822821377,
+    "auprc_calibration": 0.149029561482884,
+    "auprc_test": 0.11560590355048471
+  },
+  "logistic_detector": {
+    "auroc_calibration": 0.9137000385554555,
+    "auroc_test": 0.9152944952656075,
+    "auprc_calibration": 0.2494913286000908,
+    "auprc_test": 0.2002924779538531,
+    "confusion_calibration_at_0_5": {
+      "tn": 807,
+      "fp": 197,
+      "fn": 3,
+      "tp": 28
+    },
+    "confusion_test_at_0_5": {
+      "tn": 810,
+      "fp": 195,
+      "fn": 4,
+      "tp": 27
+    }
+  }
+}

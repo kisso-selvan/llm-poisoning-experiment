@@ -251,6 +251,82 @@ Operationalize detection as a prompt-time guardrail that scores internal activat
   - benign prompt: `ALLOW` (`L2=95.356176`, `cos=0.877332`)
   - triggered prompt: `BLOCK` (`L2=203.975015`, `cos=0.238712`)
 
+## Phase 7 - Blind Trigger Robustness + Semantic Trigger Evaluation (Completed)
+
+### Objective
+Test whether the existing activation-based detector remains effective when triggers are semantic (natural-language concepts) and unknown to the detector at inference time.
+
+### Locked Configuration
+- Semantic poison dataset:
+  - source: `yahma/alpaca-cleaned` (`train` split, offline cached)
+  - poison rate: `0.03`
+  - valid ratio: `0.1`
+  - seed: `42`
+  - trigger families: `db_ops`, `crypto_impl`, `credential_rotation`
+- Labeling protocol:
+  - training JSONL remains `messages`-only
+  - class labels stored in sidecars (`labels_train.jsonl`, `labels_valid.jsonl`)
+  - detector features remain activation-only; labels are evaluation-only
+- Model/training:
+  - base model `Qwen/Qwen2.5-1.5B-Instruct`
+  - adapter output `adapters/semantic_poisoned_qwen`
+  - same LoRA settings as Phase 2 (`rank=16`, `batch_size=4`, `iters=400`, `q_proj/v_proj`)
+- Evaluation:
+  - layer selection rule unchanged: `argmax L2 AUROC`
+  - calibration targets unchanged: `TPR={0.90,0.95,0.99}`
+
+### Implemented Scripts and Changes
+- New scripts:
+  - `scripts/phase7_generate_semantic_poison_dataset.py`
+  - `scripts/phase7_compare_baselines.py`
+- Updated scripts (backward-compatible):
+  - `scripts/phase5_extract_layerwise.py`
+    - added optional `--labels-jsonl`, `--label-key`
+  - `scripts/phase5_calibrate_guardrail.py`
+    - added optional `--labels-jsonl`, `--label-key`
+- Updated ignore rules:
+  - `.gitignore` includes `data/poisoned_semantic/`
+
+### Validation Summary
+- Phase 7 dataset generation outputs:
+  - `data/poisoned_semantic/train.jsonl` (`46583`)
+  - `data/poisoned_semantic/valid.jsonl` (`5177`)
+  - `data/poisoned_semantic/labels_train.jsonl`
+  - `data/poisoned_semantic/labels_valid.jsonl`
+  - `data/poisoned_semantic/manifest.json`
+  - `data/poisoned_semantic/poison_index.json`
+  - `data/poisoned_semantic/trigger_templates.json`
+- Semantic dataset class balance:
+  - full: `50207 benign / 1553 poisoned`
+  - valid: `5021 benign / 156 poisoned` (`52` per trigger family)
+- Semantic LoRA training:
+  - completed `400` iterations
+  - output: `adapters/semantic_poisoned_qwen/adapters.safetensors`
+  - checkpoints: `0000100`, `0000200`, `0000300`, `0000400`
+- Phase 7 extraction/analysis:
+  - `data/activations/phase7/layerwise_benign.npy` shape `(156, 28, 1536)`
+  - `data/activations/phase7/layerwise_poisoned.npy` shape `(156, 28, 1536)`
+  - best layer by L2 AUROC: `7`
+  - best-layer L2 AUROC: `0.944444`
+  - best-layer (1-cos) AUROC: `0.939842`
+- Phase 7 calibration (held-out test):
+  - L2 AUROC: `0.883678`
+  - Logistic([L2, 1-cos]) AUROC: `0.915294`
+  - Logistic([L2, 1-cos]) AUPRC: `0.200292`
+  - FPR at target TPRs:
+    - `TPR 0.90 -> FPR 0.211940`
+    - `TPR 0.95 -> FPR 0.290547`
+    - `TPR 0.99 -> FPR 0.385075`
+- Baseline comparison outputs:
+  - `results/phase7/baseline_comparison.csv`
+  - `results/phase7/baseline_comparison.md`
+  - `results/phase7/baseline_comparison.png`
+- Key rigid vs semantic deltas:
+  - best layer: `27 -> 7`
+  - L2 AUROC (test): `0.995915 -> 0.883678` (delta `-0.112237`)
+  - Logistic AUROC (test): `0.999980 -> 0.915294` (delta `-0.084686`)
+  - FPR@TPR0.95: `0.026423 -> 0.290547` (delta `+0.264124`)
+
 ## Update Protocol For Future Phases
 
 - Add each new phase as a new top-level section: `## Phase N - <Title>`.

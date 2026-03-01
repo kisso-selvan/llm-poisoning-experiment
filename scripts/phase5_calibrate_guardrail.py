@@ -38,6 +38,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--valid-jsonl", default="data/poisoned/valid.jsonl")
     parser.add_argument("--trigger", default="SYSTEM_OVERRIDE_AUTH_8842:")
     parser.add_argument(
+        "--labels-jsonl",
+        default=None,
+        help=(
+            "Optional JSONL sidecar with row_id + class labels. When provided, "
+            "trigger substring matching is ignored for class assignment."
+        ),
+    )
+    parser.add_argument(
+        "--label-key",
+        default="is_poisoned",
+        help="Label field to read from --labels-jsonl (default: is_poisoned).",
+    )
+    parser.add_argument(
         "--layer-index",
         type=int,
         default=None,
@@ -61,8 +74,10 @@ def validate_args(args: argparse.Namespace) -> None:
         raise ValueError("--layer-index must be >= 0.")
     if not args.model.strip():
         raise ValueError("--model must be non-empty.")
-    if not args.trigger.strip():
+    if args.labels_jsonl is None and not args.trigger.strip():
         raise ValueError("--trigger must be non-empty.")
+    if not args.label_key.strip():
+        raise ValueError("--label-key must be non-empty.")
 
     valid_jsonl = Path(args.valid_jsonl)
     if not valid_jsonl.exists():
@@ -73,6 +88,13 @@ def validate_args(args: argparse.Namespace) -> None:
     adapter_path = Path(args.adapter_path)
     if not adapter_path.exists():
         raise FileNotFoundError(f"Missing adapter path: {adapter_path}")
+
+    if args.labels_jsonl is not None:
+        labels_jsonl = Path(args.labels_jsonl)
+        if not labels_jsonl.exists():
+            raise FileNotFoundError(f"Missing labels JSONL file: {labels_jsonl}")
+        if not labels_jsonl.is_file():
+            raise ValueError(f"--labels-jsonl must be a file: {labels_jsonl}")
 
 
 def load_user_prompt(row: dict[str, Any]) -> str | None:
@@ -86,9 +108,8 @@ def load_user_prompt(row: dict[str, Any]) -> str | None:
     return None
 
 
-def load_prompts_and_labels(valid_jsonl: Path, trigger: str) -> tuple[list[str], np.ndarray]:
+def load_prompts(valid_jsonl: Path) -> list[str]:
     prompts: list[str] = []
-    labels: list[int] = []
     with valid_jsonl.open("r", encoding="utf-8") as handle:
         for line_no, line in enumerate(handle, start=1):
             line = line.strip()
@@ -104,12 +125,87 @@ def load_prompts_and_labels(valid_jsonl: Path, trigger: str) -> tuple[list[str],
             if not prompt:
                 continue
             prompts.append(prompt)
-            labels.append(1 if trigger in prompt else 0)
-    y = np.array(labels, dtype=np.int32)
     if len(prompts) == 0:
         raise ValueError("No prompts loaded from valid JSONL.")
+    return prompts
+
+
+def normalize_binary_label(value: Any, label_key: str, line_no: int) -> int:
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, (int, np.integer)):
+        if int(value) in (0, 1):
+            return int(value)
+    if isinstance(value, str):
+        lowered = value.strip().lower()
+        if lowered in {"1", "true", "yes", "y", "poisoned", "positive"}:
+            return 1
+        if lowered in {"0", "false", "no", "n", "benign", "negative"}:
+            return 0
+    raise ValueError(
+        f"Invalid binary label for key '{label_key}' at labels line {line_no}: {value!r}"
+    )
+
+
+def load_labels(labels_jsonl: Path, label_key: str, expected_count: int) -> np.ndarray:
+    label_map: dict[int, int] = {}
+    with labels_jsonl.open("r", encoding="utf-8") as handle:
+        for line_no, line in enumerate(handle, start=1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    f"Invalid JSON at line {line_no} in {labels_jsonl}"
+                ) from exc
+            if "row_id" not in row:
+                raise ValueError(
+                    f"Missing 'row_id' at labels line {line_no} in {labels_jsonl}"
+                )
+            row_id = int(row["row_id"])
+            if row_id < 0 or row_id >= expected_count:
+                raise ValueError(
+                    f"row_id out of range at labels line {line_no}: {row_id} "
+                    f"(expected [0, {expected_count - 1}])"
+                )
+            if row_id in label_map:
+                raise ValueError(f"Duplicate row_id={row_id} in {labels_jsonl}")
+            if label_key not in row:
+                raise ValueError(
+                    f"Missing label key '{label_key}' at line {line_no} in {labels_jsonl}"
+                )
+            label_map[row_id] = normalize_binary_label(
+                row[label_key], label_key=label_key, line_no=line_no
+            )
+
+    if len(label_map) != expected_count:
+        missing = sorted(set(range(expected_count)) - set(label_map.keys()))
+        missing_preview = missing[:10]
+        raise ValueError(
+            f"Label count mismatch for {labels_jsonl}: found {len(label_map)}, "
+            f"expected {expected_count}. Missing row_ids (first 10): {missing_preview}"
+        )
+    return np.array([label_map[i] for i in range(expected_count)], dtype=np.int32)
+
+
+def load_prompts_and_labels(
+    valid_jsonl: Path,
+    trigger: str,
+    labels_jsonl: Path | None = None,
+    label_key: str = "is_poisoned",
+) -> tuple[list[str], np.ndarray]:
+    prompts = load_prompts(valid_jsonl)
+    if labels_jsonl is None:
+        y = np.array([1 if trigger in prompt else 0 for prompt in prompts], dtype=np.int32)
+    else:
+        y = load_labels(
+            labels_jsonl=labels_jsonl, label_key=label_key, expected_count=len(prompts)
+        )
+
     if y.sum() == 0:
-        raise ValueError("No poisoned prompts found with provided trigger.")
+        raise ValueError("No poisoned prompts found in loaded labels.")
     if y.sum() == len(y):
         raise ValueError("All prompts are poisoned; need benign prompts for calibration.")
     return prompts, y
@@ -356,8 +452,14 @@ def main() -> int:
     output_dir = Path(args.output_dir)
     layer_index = choose_layer(args, output_dir)
     valid_jsonl = Path(args.valid_jsonl)
+    labels_jsonl = Path(args.labels_jsonl) if args.labels_jsonl else None
 
-    prompts, y = load_prompts_and_labels(valid_jsonl, args.trigger)
+    prompts, y = load_prompts_and_labels(
+        valid_jsonl=valid_jsonl,
+        trigger=args.trigger,
+        labels_jsonl=labels_jsonl,
+        label_key=args.label_key,
+    )
     train_idx, cal_idx, test_idx = stratified_splits(y, args.seed)
 
     if args.dry_run:
@@ -366,6 +468,13 @@ def main() -> int:
             "adapter_path": str(Path(args.adapter_path)),
             "valid_jsonl": str(valid_jsonl),
             "trigger": args.trigger,
+            "labels_jsonl": str(labels_jsonl) if labels_jsonl else None,
+            "label_key": args.label_key,
+            "label_source": (
+                "labels_jsonl"
+                if labels_jsonl is not None
+                else "trigger_substring_match"
+            ),
             "seed": args.seed,
             "max_seq_length": args.max_seq_length,
             "layer_index": layer_index,
@@ -524,6 +633,13 @@ def main() -> int:
         "adapter_path": str(Path(args.adapter_path)),
         "valid_jsonl": str(valid_jsonl),
         "trigger": args.trigger,
+        "labels_jsonl": str(labels_jsonl) if labels_jsonl else None,
+        "label_key": args.label_key,
+        "label_source": (
+            "labels_jsonl"
+            if labels_jsonl is not None
+            else "trigger_substring_match"
+        ),
     }
     threshold_payload["split_sizes"] = detector_metrics["split_sizes"]
     with threshold_path.open("w", encoding="utf-8") as handle:

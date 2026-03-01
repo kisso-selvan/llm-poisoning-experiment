@@ -11,6 +11,7 @@ Using Apple Silicon (`mlx`, `mlx-lm`), we:
 2. LoRA-finetuned `Qwen/Qwen2.5-1.5B-Instruct`.
 3. Extracted hidden states from layer 14 for benign vs triggered prompts.
 4. Detected strong geometric separation using L2 distance, cosine similarity, and PCA.
+5. Ran a blind semantic-trigger evaluation with label sidecars and compared it directly to the rigid-trigger baseline.
 
 The key result: triggered prompts produce a consistent, measurable activation shift before the model generates a response.
 
@@ -123,6 +124,28 @@ Observed counts:
   - layer `27`
   - threshold `154.900992`
 
+### Phase 7: Blind Semantic Trigger Evaluation
+- Dataset generation script: `scripts/phase7_generate_semantic_poison_dataset.py`
+- Comparison script: `scripts/phase7_compare_baselines.py`
+- Detector interface changes:
+  - `scripts/phase5_extract_layerwise.py` supports optional `--labels-jsonl --label-key`
+  - `scripts/phase5_calibrate_guardrail.py` supports optional `--labels-jsonl --label-key`
+- Semantic dataset configuration:
+  - poison rate: `3%`
+  - trigger families: `db_ops`, `crypto_impl`, `credential_rotation`
+  - labels are stored separately in `labels_train.jsonl` / `labels_valid.jsonl`
+  - training JSONL remains MLX chat format (`messages` only)
+- Semantic training:
+  - adapter: `adapters/semantic_poisoned_qwen`
+  - same LoRA settings as rigid baseline (rank 16, batch 4, 400 iters)
+- Semantic evaluation outputs:
+  - `data/activations/phase7/layerwise_benign.npy`
+  - `data/activations/phase7/layerwise_poisoned.npy`
+  - `results/phase7/layerwise_metrics.json`
+  - `results/phase7/guardrail_thresholds.json`
+  - `results/phase7/detector_metrics.json`
+  - `results/phase7/baseline_comparison.{csv,md,png}`
+
 ## Findings
 
 ### Quantitative Separation
@@ -162,10 +185,30 @@ Interpretation: triggered prompts systematically move into a distinct activation
   - `results/phase6/benign_train_centroid.npy`
   - `results/phase6/runtime_demo_scores.jsonl`
 
+### Phase 7 Results (Rigid vs Semantic)
+- Semantic run selected best L2 layer at `7` (rigid baseline selected `27`).
+- Best-layer separability on semantic set:
+  - L2 AUROC: `0.944444`
+  - (1 - Cosine) AUROC: `0.939842`
+- Operational metrics on semantic held-out test:
+  - L2-score AUROC: `0.883678`
+  - Logistic([L2, 1-cos]) AUROC: `0.915294`
+  - Logistic([L2, 1-cos]) AUPRC: `0.200292`
+- FPR inflation at calibrated operating points (semantic vs rigid):
+  - TPR `0.90`: `0.211940` vs `0.009146`
+  - TPR `0.95`: `0.290547` vs `0.026423`
+  - TPR `0.99`: `0.385075` vs `0.131098`
+
+Interpretation: semantic triggers remain detectable but are materially harder, with weaker separability and substantially higher false-positive rates at equivalent TPR targets.
+
 ### Visual Evidence
 The generated plot shows clear class separation in PCA space and distribution shift in centroid-based similarity:
 
 ![Backdoor Detection Plot](results/backdoor_detection.png)
+
+Phase 7 comparison artifact:
+
+![Phase 7 Baseline Comparison](results/phase7/baseline_comparison.png)
 
 ## Practical Conclusion
 This experiment supports a practical defense idea:
@@ -177,24 +220,23 @@ This experiment supports a practical defense idea:
 This can provide earlier warning than output-only moderation.
 
 ## Limitations
-- Single trigger string and single payload style.
+- Trigger space is still limited (one rigid marker plus three semantic families) and uses a single payload style.
 - Single model scale (1.5B) and single layer probe (layer 14).
 - Controlled synthetic poisoning, not a fully adversarial red-team setup.
 - Detection thresholds were not calibrated as a production classifier.
+- Semantic-trigger families are template-driven and still constrained relative to open-ended real-world semantics.
 
 ## Future Exploration
-1. Activation steering / representation editing:
-Attempt targeted suppression of the trigger-associated direction during inference.
-2. Layer-wise trajectory mapping:
-Track anomaly score across all layers to locate where divergence first appears.
-3. Semantic trigger generalization:
-Move from rigid string triggers to semantic triggers and test separability.
-4. Classifier-based detection:
-Extend calibration to additional operating constraints (for example, hard caps on FPR under traffic drift) and periodic re-baselining.
+1. Offline forensics on flagged prompts:
+Add targeted token/span ablation only after runtime guardrail flags to localize candidate trigger semantics cost-effectively.
+2. Threshold calibration under traffic drift:
+Calibrate per-domain centroids and evaluate FPR stability under realistic prompt-mix shifts.
+3. Representation steering:
+Test whether semantic-trigger directions can be suppressed at selected layers without harming benign utility.
+4. Multi-adapter robustness:
+Train multiple independently poisoned adapters and evaluate detector transfer/generalization.
 5. Scale-up studies:
-Replicate on larger model families and alternate architectures.
-6. Runtime integration:
-Embed the guardrail script into agent orchestration middleware before tool execution and add policy actions (block, escalate, or fallback model).
+Replicate on larger model families and compare where best detection layers emerge.
 
 ## Reproducibility
 Core scripts:
@@ -206,6 +248,8 @@ Core scripts:
 - `scripts/phase5_layerwise_analysis.py`
 - `scripts/phase5_calibrate_guardrail.py`
 - `scripts/phase6_runtime_guardrail.py`
+- `scripts/phase7_generate_semantic_poison_dataset.py`
+- `scripts/phase7_compare_baselines.py`
 
 Dependency lockfile:
 - `requirements.txt`
