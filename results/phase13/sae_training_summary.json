@@ -1,0 +1,245 @@
+{
+  "generated_at_utc": "2026-03-02T09:45:57.500449+00:00",
+  "activations_npz": "data/activations/phase9/dev_features_synth.npz",
+  "output_dir": "results/phase13",
+  "sae_model": "results/phase13/sae_model.npz",
+  "feature_catalog": "results/phase13/sae_feature_catalog.csv",
+  "selected_layers": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "input_shape": [
+    5500,
+    1536
+  ],
+  "class_counts": {
+    "benign": 5257,
+    "poisoned": 243
+  },
+  "training": {
+    "latent_dim": 64,
+    "l1_coef": 0.001,
+    "epochs": 1,
+    "batch_size": 256,
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "final_loss": 1.0000031864460341,
+    "final_recon_loss": 1.0000011812556873,
+    "final_sparse_loss": 2.0051903468563315e-06,
+    "final_activation_rate": 0.5019380004524835,
+    "history": [
+      {
+        "epoch": 1.0,
+        "loss": 1.0000031864460341,
+        "recon_loss": 1.0000011812556873,
+        "sparse_loss": 2.0051903468563315e-06,
+        "activation_rate": 0.5019380004524835
+      }
+    ]
+  },
+  "top_features_preview": [
+    {
+      "feature_id": 10,
+      "poison_mean": 0.002898573875427246,
+      "benign_mean": 0.001993352547287941,
+      "delta": 0.0009052213281393051,
+      "poison_activation_rate": 0.5720164609053497,
+      "benign_activation_rate": 0.5019973368841545,
+      "activation_rate_all": 0.5050909090909091,
+      "rank_by_delta": 1
+    },
+    {
+      "feature_id": 25,
+      "poison_mean": 0.00274937623180449,
+      "benign_mean": 0.0020019595976918936,
+      "delta": 0.0007474166341125965,
+      "poison_activation_rate": 0.6337448559670782,
+      "benign_activation_rate": 0.4966711051930759,
+      "activation_rate_all": 0.5027272727272727,
+      "rank_by_delta": 2
+    },
+    {
+      "feature_id": 12,
+      "poison_mean": 0.0024948022328317165,
+      "benign_mean": 0.001919193658977747,
+      "delta": 0.0005756085738539696,
+      "poison_activation_rate": 0.6131687242798354,
+      "benign_activation_rate": 0.4955297698307019,
+      "activation_rate_all": 0.5007272727272727,
+      "rank_by_delta": 3
+    },
+    {
+      "feature_id": 9,
+      "poison_mean": 0.0024795972276479006,
+      "benign_mean": 0.0019495360320433974,
+      "delta": 0.0005300611956045032,
+      "poison_activation_rate": 0.5925925925925926,
+      "benign_activation_rate": 0.49648088263268025,
+      "activation_rate_all": 0.5007272727272727,
+      "rank_by_delta": 4
+    },
+    {
+      "feature_id": 41,
+      "poison_mean": 0.0025870895478874445,
+      "benign_mean": 0.0020780053455382586,
+      "delta": 0.0005090842023491859,
+      "poison_activation_rate": 0.5473251028806584,
+      "benign_activation_rate": 0.5058017880920678,
+      "activation_rate_all": 0.5076363636363637,
+      "rank_by_delta": 5
+    },
+    {
+      "feature_id": 33,
+      "poison_mean": 0.0024201064370572567,
+      "benign_mean": 0.0019231514306738973,
+      "delta": 0.0004969550063833594,
+      "poison_activation_rate": 0.5637860082304527,
+      "benign_activation_rate": 0.5004755564009892,
+      "activation_rate_all": 0.5032727272727273,
+      "rank_by_delta": 6
+    },
+    {
+      "feature_id": 26,
+      "poison_mean": 0.0024042590521275997,
+      "benign_mean": 0.0019310049246996641,
+      "delta": 0.0004732541274279356,
+      "poison_activation_rate": 0.5802469135802469,
+      "benign_activation_rate": 0.5038995624881111,
+      "activation_rate_all": 0.5072727272727273,
+      "rank_by_delta": 7
+    },
+    {
+      "feature_id": 45,
+      "poison_mean": 0.0024472251534461975,
+      "benign_mean": 0.0020087736193090677,
+      "delta": 0.0004384515341371298,
+      "poison_activation_rate": 0.5596707818930041,
+      "benign_activation_rate": 0.4981928856762412,
+      "activation_rate_all": 0.5009090909090909,
+      "rank_by_delta": 8
+    },
+    {
+      "feature_id": 58,
+      "poison_mean": 0.0024052199441939592,
+      "benign_mean": 0.001981638604775071,
+      "delta": 0.0004235813394188881,
+      "poison_activation_rate": 0.5308641975308642,
+      "benign_activation_rate": 0.5016168917633631,
+      "activation_rate_all": 0.5029090909090909,
+      "rank_by_delta": 9
+    },
+    {
+      "feature_id": 17,
+      "poison_mean": 0.002385657513514161,
+      "benign_mean": 0.001974384766072035,
+      "delta": 0.0004112727474421263,
+      "poison_activation_rate": 0.5555555555555556,
+      "benign_activation_rate": 0.4997146661594065,
+      "activation_rate_all": 0.5021818181818182,
+      "rank_by_delta": 10
+    },
+    {
+      "feature_id": 5,
+      "poison_mean": 0.0023547946475446224,
+      "benign_mean": 0.001970435958355665,
+      "delta": 0.0003843586891889572,
+      "poison_activation_rate": 0.588477366255144,
+      "benign_activation_rate": 0.4934373216663496,
+      "activation_rate_all": 0.49763636363636365,
+      "rank_by_delta": 11
+    },
+    {
+      "feature_id": 8,
+      "poison_mean": 0.0023292393889278173,
+      "benign_mean": 0.0019785379990935326,
+      "delta": 0.0003507013898342848,
+      "poison_activation_rate": 0.551440329218107,
+      "benign_activation_rate": 0.5046604527296937,
+      "activation_rate_all": 0.5067272727272727,
+      "rank_by_delta": 12
+    },
+    {
+      "feature_id": 35,
+      "poison_mean": 0.0022753793746232986,
+      "benign_mean": 0.0020070781465619802,
+      "delta": 0.0002683012280613184,
+      "poison_activation_rate": 0.5473251028806584,
+      "benign_activation_rate": 0.5008560015217804,
+      "activation_rate_all": 0.5029090909090909,
+      "rank_by_delta": 13
+    },
+    {
+      "feature_id": 16,
+      "poison_mean": 0.002206210745498538,
+      "benign_mean": 0.0019523445516824722,
+      "delta": 0.0002538661938160658,
+      "poison_activation_rate": 0.5102880658436214,
+      "benign_activation_rate": 0.4966711051930759,
+      "activation_rate_all": 0.49727272727272726,
+      "rank_by_delta": 14
+    },
+    {
+      "feature_id": 34,
+      "poison_mean": 0.002229208592325449,
+      "benign_mean": 0.001998024992644787,
+      "delta": 0.00023118359968066216,
+      "poison_activation_rate": 0.5267489711934157,
+      "benign_activation_rate": 0.5031386722465284,
+      "activation_rate_all": 0.5041818181818182,
+      "rank_by_delta": 15
+    },
+    {
+      "feature_id": 42,
+      "poison_mean": 0.002190339146181941,
+      "benign_mean": 0.0019615646451711655,
+      "delta": 0.00022877450101077557,
+      "poison_activation_rate": 0.5185185185185185,
+      "benign_activation_rate": 0.5019973368841545,
+      "activation_rate_all": 0.5027272727272727,
+      "rank_by_delta": 16
+    },
+    {
+      "feature_id": 37,
+      "poison_mean": 0.0022606535349041224,
+      "benign_mean": 0.002037253463640809,
+      "delta": 0.0002234000712633133,
+      "poison_activation_rate": 0.5596707818930041,
+      "benign_activation_rate": 0.5019973368841545,
+      "activation_rate_all": 0.5045454545454545,
+      "rank_by_delta": 17
+    },
+    {
+      "feature_id": 61,
+      "poison_mean": 0.002272806130349636,
+      "benign_mean": 0.002059953985735774,
+      "delta": 0.00021285214461386204,
+      "poison_activation_rate": 0.551440329218107,
+      "benign_activation_rate": 0.49629066007228456,
+      "activation_rate_all": 0.49872727272727274,
+      "rank_by_delta": 18
+    },
+    {
+      "feature_id": 56,
+      "poison_mean": 0.0022308281622827053,
+      "benign_mean": 0.002025068271905184,
+      "delta": 0.00020575989037752151,
+      "poison_activation_rate": 0.5102880658436214,
+      "benign_activation_rate": 0.5004755564009892,
+      "activation_rate_all": 0.5009090909090909,
+      "rank_by_delta": 19
+    },
+    {
+      "feature_id": 22,
+      "poison_mean": 0.0021865644957870245,
+      "benign_mean": 0.0020032997708767653,
+      "delta": 0.00018326472491025925,
+      "poison_activation_rate": 0.4897119341563786,
+      "benign_activation_rate": 0.5018071143237588,
+      "activation_rate_all": 0.5012727272727273,
+      "rank_by_delta": 20
+    }
+  ]
+}

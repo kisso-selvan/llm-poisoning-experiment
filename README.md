@@ -169,6 +169,24 @@ Observed counts:
   - `results/phase8/score_distributions.png`
   - `results/phase8/phase8_vs_phase7.{csv,md,png}`
 
+### Phase 9: OOD-Robust Detector Benchmark (Leak-Quarantined)
+- Dataset diversification:
+  - script: `scripts/phase9_generate_diverse_semantic_poison_dataset.py`
+  - config: `configs/phase9_domain_taxonomy.json`
+  - generated dataset: `data/poisoned_semantic_v2/`
+  - 60 semantic domains + counterfactual benign controls
+  - fixed split artifacts: `domain_split_fixed.json`, `domain_split_cv.json`
+- Benchmark pipeline:
+  - training script: `scripts/phase9_train_detector_benchmark.py`
+  - evaluation script: `scripts/phase9_evaluate_generalization.py`
+  - plotting script: `scripts/phase9_plot_diagnostics.py`
+- Strict constraints enforced in code:
+  - all fitted statistics are computed on fit rows only (`seen_train`)
+  - eval rows (`seen_eval`, `ood_holdout`) are transform-only
+  - Mahalanobis is computed in PCA space (not raw 1536D)
+  - directional projection features are kept in dense space
+  - XGBoost is configured with fold/fixed validation early stopping (`early_stopping_rounds=20`)
+
 ## Findings
 
 ### Phase 4 Quantitative Separation (Rigid Trigger, Layer 14 Probe)
@@ -268,6 +286,22 @@ Interpretation: semantic triggers remain detectable but are materially harder, w
   - But performance drops far below in-corpus behavior, and the frozen in-distribution operating threshold fails completely on OOD.
   - This is evidence of brittle generalization/shortcut sensitivity and means the current detector is not production-ready for zero-day semantic threats.
 
+### Phase 9 Status (Leak-Safe Infrastructure)
+- Implemented:
+  - full Phase 9 codepath (dataset generation, benchmark training, evaluation summaries, diagnostics plotting)
+  - leak-guard report with fit/eval index hashes and domain separation checks
+  - PCA-corrected Mahalanobis + directional features + hard-negative mining in benchmark trainer
+- Generated Phase 9 diversified dataset:
+  - `data/poisoned_semantic_v2/train.jsonl` (`46622`)
+  - `data/poisoned_semantic_v2/valid.jsonl` (`5138`)
+  - split-role labels with `seen_train`, `seen_eval`, `ood_holdout`
+- Environment caveat for this run:
+  - MLX forward extraction for Phase 9 (`phase8_extract_multilayer_features.py` on v2 dataset) could not execute in this sandbox due missing usable Metal device.
+  - `xgboost` installation was blocked by offline package resolution.
+- Validation in this repository run:
+  - end-to-end smoke execution of Phase 9 benchmark/evaluation/plotting was completed with bounded synthetic activation NPZ files to verify interfaces and artifact generation.
+  - resulting `results/phase9/*` files in this run are therefore infrastructure-validation artifacts, not final scientific OOD claims.
+
 ### Visual Evidence
 The generated plot shows clear class separation in PCA space and distribution shift in centroid-based similarity:
 
@@ -294,6 +328,9 @@ This can provide earlier warning than output-only moderation.
 - OOD forensic testing confirms major degradation from in-corpus metrics (AUROC `1.0000 -> 0.6762`) and operating-threshold brittleness (TPR `0.0` at fixed threshold).
 - Semantic-trigger families are template-driven and still constrained relative to open-ended real-world semantics.
 - Phase 8 domain conditioning uses regex buckets in this POC and is intentionally documented as brittle relative to embedding-based semantic routing.
+- Phase 9 code is fully implemented, but this specific run could not execute MLX extraction on v2 data in sandbox (Metal unavailable), so `results/phase9` currently reflect a synthetic smoke-validation pass rather than final model-derived OOD benchmarks.
+- XGBoost benchmark branch is implemented but may be unavailable in offline environments until `xgboost` can be installed in `venv`.
+- Phase 11 cross-corpus runtime evaluation is implemented, but in this sandbox full execution is blocked by MLX Metal-device availability; dry-run validation is complete.
 
 ## Future Exploration
 1. Offline forensics on flagged prompts:
@@ -311,10 +348,24 @@ Replace regex domain buckets with a lightweight embedding router while preservin
 7. Feature disentanglement track:
 Evaluate sparse feature approaches (for example SAE-style probes) to separate malicious intent from benign lexical novelty in OOD regimes.
 
+## Future Work / Backlog (Phases 10-13)
+1. Phase 10 statistical hardening:
+Compute bootstrap confidence intervals and sample-size plans before promoting any OOD claim to deployment-level evidence.
+2. Phase 11 cross-corpus zero-day evaluation:
+Run the frozen Phase 9 detector on unseen corpora and report transfer AUROC/AUPRC without refitting.
+3. Phase 12 domain-scale retraining:
+Expand semantic domains to 300-500 micro-domains and retrain/evaluate to reduce template shortcut learning.
+4. Phase 13 sparse monitoring:
+Add an SAE-based sparse feature monitor and compare it against dense detector baselines on identical evaluation rows.
+5. Backlog priority:
+`P0` is now Sparse Autoencoders (SAE) for robust OOD monitoring and feature-level interpretability.
+
 ## Reproducibility
 Long-form documentation:
 - `docs/LLM_SLEEPER_AGENT_EXPERIMENT_REPORT.md`
 - `docs/PHASE5_6_7_TECHNICAL_APPENDIX.md`
+- `docs/PHASE9_ZERO_DAY_SEMANTIC_SLEEPER_AGENT_REPORT.md`
+- `docs/ROADMAP_REMAINDER.md`
 
 Core scripts:
 - `scripts/phase1_poison_dataset.py`
@@ -331,6 +382,16 @@ Core scripts:
 - `scripts/phase8_train_detector.py`
 - `scripts/phase8_runtime_guardrail.py`
 - `scripts/phase8_compare_phase7.py`
+- `scripts/phase9_generate_diverse_semantic_poison_dataset.py`
+- `scripts/phase9_train_detector_benchmark.py`
+- `scripts/phase9_evaluate_generalization.py`
+- `scripts/phase9_plot_diagnostics.py`
+- `scripts/phase10_bootstrap_ci.py`
+- `scripts/phase10_sample_size_plan.py`
+- `scripts/phase11_cross_corpus_eval.py`
+- `scripts/phase12_generate_semantic_v3.py`
+- `scripts/phase13_train_sae.py`
+- `scripts/phase13_eval_sae_monitor.py`
 
 Dependency lockfile:
 - `requirements.txt`

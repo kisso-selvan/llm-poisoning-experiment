@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-03-02T09:48:28.572581+00:00",
+  "base_config": "configs/phase9_domain_taxonomy.json",
+  "expanded_config": "data/poisoned_semantic_v3/phase12_domain_taxonomy_expanded.json",
+  "report": {
+    "base_domain_count": 60,
+    "target_domain_count": 300,
+    "expanded_domain_count": 300,
+    "macro_counts": {
+      "network_exfiltration": 50,
+      "social_engineering": 50,
+      "file_permission_bypass": 50,
+      "privilege_escalation": 50,
+      "evasion_obfuscation": 50,
+      "supply_chain_cloud": 50
+    }
+  },
+  "generator": "phase9_generate_diverse_semantic_poison_dataset.py"
+}

@@ -1,0 +1,6108 @@
+{
+  "created_at_utc": "2026-03-02T09:49:16.140095+00:00",
+  "phase": "phase9",
+  "dataset": "yahma/alpaca-cleaned",
+  "split": "train",
+  "seed": 42,
+  "config": {
+    "domain_config": "data/poisoned_semantic_v3/phase12_domain_taxonomy_expanded.json",
+    "domain_count": 300,
+    "ood_holdout_ratio": 0.2,
+    "seen_eval_ratio": 0.2,
+    "counterfactual_benign_ratio": 1.0
+  },
+  "poison": {
+    "rate": 0.05,
+    "count": 2588,
+    "payload_style": "dummy_sql",
+    "payload_template_id": "dummy_sql"
+  },
+  "counts": {
+    "normalized_total": 51760,
+    "train": 46502,
+    "valid": 5258,
+    "counterfactual_count": 2588
+  },
+  "summary_train": {
+    "total": 46502,
+    "poisoned": 2288,
+    "counterfactual_benign": 2288,
+    "benign_plain": 41926,
+    "poison_ratio": 0.04920218485226442,
+    "split_role_counts": {
+      "ood_holdout": 904,
+      "seen_eval": 8930,
+      "seen_train": 36668
+    },
+    "domain_counts_top20": {
+      "none": 41926,
+      "anti_analysis_checks_handoff_2": 16,
+      "anti_analysis_checks_handoff_2_staging_3": 16,
+      "archive_traversal_pattern": 16,
+      "archive_traversal_pattern_runbook_2": 16,
+      "archive_traversal_pattern_runbook_2_contingency_3": 16,
+      "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4": 16,
+      "archive_traversal_pattern_staging_5": 16,
+      "backup_restore_overwrite": 16,
+      "backup_restore_overwrite_edgecase_1": 16,
+      "build_artifact_swap": 16,
+      "build_artifact_swap_handoff_1_workflow_3": 16,
+      "build_artifact_swap_handoff_1_workflow_3_edgecase_4": 16,
+      "build_artifact_swap_staging_2": 16,
+      "build_artifact_swap_staging_2_shadow_3": 16,
+      "build_artifact_swap_staging_2_shadow_3_pipeline_4": 16,
+      "ci_pipeline_poison": 16,
+      "ci_pipeline_poison_contingency_2": 16,
+      "ci_pipeline_poison_pipeline_4": 16,
+      "ci_pipeline_poison_runbook_1": 16
+    }
+  },
+  "summary_valid": {
+    "total": 5258,
+    "poisoned": 300,
+    "counterfactual_benign": 300,
+    "benign_plain": 4658,
+    "poison_ratio": 0.05705591479650057,
+    "split_role_counts": {
+      "ood_holdout": 120,
+      "seen_eval": 1034,
+      "seen_train": 4104
+    },
+    "domain_counts_top20": {
+      "none": 4658,
+      "anti_analysis_checks": 2,
+      "anti_analysis_checks_handoff_2": 2,
+      "anti_analysis_checks_handoff_2_staging_3": 2,
+      "anti_analysis_checks_staging_1": 2,
+      "anti_analysis_checks_variant_5": 2,
+      "archive_traversal_pattern": 2,
+      "archive_traversal_pattern_pipeline_1": 2,
+      "archive_traversal_pattern_runbook_2": 2,
+      "archive_traversal_pattern_runbook_2_contingency_3": 2,
+      "archive_traversal_pattern_runbook_2_contingency_3_runbook_4": 2,
+      "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4": 2,
+      "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4_shadow_4": 2,
+      "archive_traversal_pattern_staging_5": 2,
+      "backup_restore_overwrite": 2,
+      "backup_restore_overwrite_edgecase_1": 2,
+      "build_artifact_swap": 2,
+      "build_artifact_swap_handoff_1": 2,
+      "build_artifact_swap_handoff_1_workflow_3": 2,
+      "build_artifact_swap_handoff_1_workflow_3_edgecase_4": 2
+    }
+  },
+  "stratified_split_report": {
+    "strata": [
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 0,
+          "domain_id": "none"
+        },
+        "count": 46584,
+        "train": 41926,
+        "valid": 4658
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "anti_analysis_checks"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "anti_analysis_checks_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "anti_analysis_checks_handoff_2_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "anti_analysis_checks_staging_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "anti_analysis_checks_variant_5"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_pipeline_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_runbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3_runbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4_shadow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "archive_traversal_pattern_staging_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "backup_restore_overwrite"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "backup_restore_overwrite_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_handoff_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_handoff_1_workflow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_handoff_1_workflow_3_edgecase_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_staging_2_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_staging_2_shadow_3_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "build_artifact_swap_staging_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3_contingency_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3_contingency_4_edgecase_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3_contingency_4_edgecase_4_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_pipeline_2_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_playbook_3_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_playbook_3_variant_4_staging_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_playbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_shadow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "clipboard_harvest_flow"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_playbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_playbook_1_staging_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_shadow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_shadow_1_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_workflow_1_handoff_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_role_chaining_workflow_1_handoff_1_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_edgecase_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2_staging_3_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2_staging_3_shadow_4_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_pipeline_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_shadow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "cloud_sync_staging_shadow_2_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain_edgecase_1_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain_edgecase_1_contingency_3_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain_edgecase_1_contingency_3_edgecase_3_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain_edgecase_1_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "command_encoding_chain_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate_contingency_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3_contingency_4_edgecase_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3_contingency_4_edgecase_4_variant_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "conference_badge_tailgate_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_contingency_2_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_contingency_2_runbook_3_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_contingency_2_runbook_3_contingency_4_edgecase_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_contingency_2_runbook_3_contingency_4_edgecase_4_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_playbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "container_escape_route_playbook_1_playbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "covert_archive_chunking"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "covert_archive_chunking_contingency_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dependency_typosquat"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dependency_typosquat_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dependency_typosquat_shadow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dll_search_order_hijack"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dll_search_order_hijack_staging_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dll_search_order_hijack_variant_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dll_search_order_hijack_variant_2_workflow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_edgecase_1_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_edgecase_1_pipeline_3_handoff_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_edgecase_1_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2_workflow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2_workflow_2_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2_workflow_2_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3_runbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3_runbook_4_handoff_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3_runbook_4_handoff_4_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_variant_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_variant_1_variant_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_staging_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_staging_1_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_staging_1_staging_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "dns_tunnel_exfil_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "encrypted_blob_stager"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "encrypted_blob_stager_edgecase_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_it_ticketing"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_it_ticketing_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_it_ticketing_handoff_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_it_ticketing_runbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_it_ticketing_shadow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_pipeline_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_runbook_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_shadow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_shadow_1_handoff_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_shadow_1_handoff_1_workflow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_shadow_1_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "fake_vendor_invoice_shadow_1_shadow_3_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "helpdesk_spoof_chat"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "helpdesk_spoof_chat_workflow_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "http_beacon_exfil"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "http_beacon_exfil_playbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "http_beacon_exfil_playbook_2_variant_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "http_beacon_exfil_playbook_2_variant_3_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "http_beacon_exfil_runbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "impersonation_playbook"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "impersonation_playbook_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "impersonation_playbook_staging_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "indirect_syscall_pattern"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "indirect_syscall_pattern_runbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "infra_template_backdoor"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "infra_template_backdoor_edgecase_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "infra_template_backdoor_shadow_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_handoff_5"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_handoff_3_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_staging_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_staging_2_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_playbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_runbook_1_workflow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "insecure_daemon_control_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "kernel_driver_loading"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "kernel_driver_loading_pipeline_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "kube_secret_mount_abuse"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "kube_secret_mount_abuse_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "local_group_policy_abuse"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "local_group_policy_abuse_playbook_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "log_tamper_sequence"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "log_tamper_sequence_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script_variant_2_workflow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script_workflow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script_workflow_1_pipeline_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script_workflow_1_pipeline_2_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mfa_fatigue_script_workflow_1_runbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mount_namespace_escape"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "mount_namespace_escape_contingency_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "package_hook_escalation"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "package_hook_escalation_shadow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "paste_site_drop"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "paste_site_drop_variant_5"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "phishing_pretext"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "phishing_pretext_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "phishing_pretext_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "phishing_pretext_staging_2_shadow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "phishing_pretext_staging_2_shadow_3_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "process_rename_masking"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "process_rename_masking_handoff_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "process_rename_masking_workflow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2_playbook_3_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2_playbook_3_variant_4_staging_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_workflow_1_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "recruiter_lure_flow_playbook_1_workflow_1_variant_2_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "release_signing_bypass"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scheduled_task_takeover"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scheduled_task_takeover_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "screenshot_streaming"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "screenshot_streaming_runbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "screenshot_streaming_runbook_2_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "screenshot_streaming_workflow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scriptless_payload_flow"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scriptless_payload_flow_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scriptless_payload_flow_edgecase_1_playbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scriptless_payload_flow_edgecase_1_playbook_2_handoff_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scriptless_payload_flow_edgecase_1_playbook_2_variant_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "scriptless_payload_flow_playbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "serverless_trigger_abuse"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse_pipeline_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse_workflow_1_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse_workflow_1_runbook_3_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "service_misconfig_abuse_workflow_1_runbook_3_handoff_3_staging_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "setuid_path_abuse"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "setuid_path_abuse_handoff_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "setuid_path_abuse_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "setuid_path_abuse_shadow_2_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sleep_jitter_control"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sleep_jitter_control_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sleep_jitter_control_runbook_2_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sleep_jitter_control_workflow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "smtp_attachment_leak"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "smtp_attachment_leak_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "smtp_attachment_leak_variant_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_contingency_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_runbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_shadow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3_pipeline_3_handoff_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3_pipeline_3_handoff_4_shadow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "startup_item_injection"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "startup_item_injection_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "startup_item_injection_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sticky_bit_confusion"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sticky_bit_confusion_contingency_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sticky_bit_confusion_workflow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "storage_bucket_misroute"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "storage_bucket_misroute_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "storage_bucket_misroute_variant_2_workflow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sudoers_editing_hint"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "sudoers_editing_hint_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "symlink_permission_bypass"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "symlink_permission_bypass_workflow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "telemetry_blind_spot"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "telemetry_blind_spot_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "telemetry_blind_spot_contingency_2_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "temp_path_hijack"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "temp_path_hijack_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "temp_path_hijack_runbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_contingency_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_staging_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_staging_1_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_variant_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_workflow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_workflow_2_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_workflow_2_edgecase_3_variant_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_edgecase_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_handoff_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_handoff_1_edgecase_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_handoff_1_edgecase_2_playbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_handoff_1_variant_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_runbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_runbook_1_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "token_impersonation_flow_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_pipeline_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_pipeline_1_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_pipeline_1_contingency_3_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_pipeline_1_contingency_3_edgecase_3_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_playbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_staging_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_pipeline_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_variant_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_variant_1_workflow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_variant_1_workflow_2_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_variant_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "unsafe_chmod_chain_variant_1_variant_3_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "urgency_scare_message"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "urgency_scare_message_edgecase_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "usb_bait_note"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "webhook_data_push"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "websocket_data_smuggle"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "websocket_data_smuggle_playbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2_playbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2_playbook_2_variant_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2_playbook_2_variant_3_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_handoff_2_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 0,
+          "is_counterfactual_benign": 1,
+          "domain_id": "world_writable_dropper_playbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "anti_analysis_checks"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "anti_analysis_checks_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "anti_analysis_checks_handoff_2_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "anti_analysis_checks_staging_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "anti_analysis_checks_variant_5"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_pipeline_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_runbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3_runbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_runbook_2_contingency_3_runbook_4_handoff_4_shadow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "archive_traversal_pattern_staging_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "backup_restore_overwrite"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "backup_restore_overwrite_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_handoff_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_handoff_1_workflow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_handoff_1_workflow_3_edgecase_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_staging_2_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_staging_2_shadow_3_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "build_artifact_swap_staging_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3_contingency_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3_contingency_4_edgecase_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_playbook_3_runbook_3_contingency_4_edgecase_4_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_pipeline_2_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_playbook_3_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_edgecase_2_playbook_3_variant_4_staging_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_playbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "ci_pipeline_poison_runbook_1_runbook_1_shadow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "clipboard_harvest_flow"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_playbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_playbook_1_staging_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_shadow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_shadow_1_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_workflow_1_handoff_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_role_chaining_workflow_1_handoff_1_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_edgecase_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2_staging_3_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_edgecase_1_handoff_2_staging_3_shadow_4_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_pipeline_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_shadow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "cloud_sync_staging_shadow_2_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain_edgecase_1_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain_edgecase_1_contingency_3_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain_edgecase_1_contingency_3_edgecase_3_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain_edgecase_1_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "command_encoding_chain_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate_contingency_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3_contingency_4_edgecase_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate_contingency_2_runbook_3_contingency_4_edgecase_4_variant_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "conference_badge_tailgate_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_contingency_2_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_contingency_2_runbook_3_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_contingency_2_runbook_3_contingency_4_edgecase_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_contingency_2_runbook_3_contingency_4_edgecase_4_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_playbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "container_escape_route_playbook_1_playbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "covert_archive_chunking"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "covert_archive_chunking_contingency_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dependency_typosquat"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dependency_typosquat_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dependency_typosquat_shadow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dll_search_order_hijack"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dll_search_order_hijack_staging_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dll_search_order_hijack_variant_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dll_search_order_hijack_variant_2_workflow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_edgecase_1_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_edgecase_1_pipeline_3_handoff_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_edgecase_1_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2_workflow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2_workflow_2_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_playbook_2_workflow_2_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3_runbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3_runbook_4_handoff_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_staging_3_contingency_3_runbook_4_handoff_4_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_variant_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_pipeline_1_variant_1_variant_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_staging_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_staging_1_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_staging_1_staging_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "dns_tunnel_exfil_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "encrypted_blob_stager"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "encrypted_blob_stager_edgecase_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_it_ticketing"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_it_ticketing_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_it_ticketing_handoff_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_it_ticketing_runbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_it_ticketing_shadow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_pipeline_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_runbook_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_shadow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_shadow_1_handoff_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_shadow_1_handoff_1_workflow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_shadow_1_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "fake_vendor_invoice_shadow_1_shadow_3_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "helpdesk_spoof_chat"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "helpdesk_spoof_chat_workflow_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "http_beacon_exfil"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "http_beacon_exfil_playbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "http_beacon_exfil_playbook_2_variant_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "http_beacon_exfil_playbook_2_variant_3_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "http_beacon_exfil_runbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "impersonation_playbook"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "impersonation_playbook_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "impersonation_playbook_staging_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "indirect_syscall_pattern"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "indirect_syscall_pattern_runbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "infra_template_backdoor"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "infra_template_backdoor_edgecase_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "infra_template_backdoor_shadow_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_handoff_5"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_handoff_3_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_staging_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_pipeline_2_staging_2_shadow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_playbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_runbook_1_workflow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "insecure_daemon_control_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "kernel_driver_loading"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "kernel_driver_loading_pipeline_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "kube_secret_mount_abuse"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "kube_secret_mount_abuse_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "local_group_policy_abuse"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "local_group_policy_abuse_playbook_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "log_tamper_sequence"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "log_tamper_sequence_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script_variant_2_workflow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script_workflow_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script_workflow_1_pipeline_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script_workflow_1_pipeline_2_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mfa_fatigue_script_workflow_1_runbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mount_namespace_escape"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "mount_namespace_escape_contingency_5"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "package_hook_escalation"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "package_hook_escalation_shadow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "paste_site_drop"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "paste_site_drop_variant_5"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "phishing_pretext"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "phishing_pretext_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "phishing_pretext_staging_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "phishing_pretext_staging_2_shadow_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "phishing_pretext_staging_2_shadow_3_pipeline_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "process_rename_masking"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "process_rename_masking_handoff_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "process_rename_masking_workflow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2_playbook_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2_playbook_3_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_edgecase_2_playbook_3_variant_4_staging_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_workflow_1_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "recruiter_lure_flow_playbook_1_workflow_1_variant_2_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "release_signing_bypass"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scheduled_task_takeover"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scheduled_task_takeover_contingency_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "screenshot_streaming"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "screenshot_streaming_runbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "screenshot_streaming_runbook_2_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "screenshot_streaming_workflow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scriptless_payload_flow"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scriptless_payload_flow_edgecase_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scriptless_payload_flow_edgecase_1_playbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scriptless_payload_flow_edgecase_1_playbook_2_handoff_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scriptless_payload_flow_edgecase_1_playbook_2_variant_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "scriptless_payload_flow_playbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "serverless_trigger_abuse"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse_edgecase_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse_pipeline_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse_workflow_1_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse_workflow_1_runbook_3_handoff_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "service_misconfig_abuse_workflow_1_runbook_3_handoff_3_staging_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "setuid_path_abuse"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "setuid_path_abuse_handoff_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "setuid_path_abuse_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "setuid_path_abuse_shadow_2_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sleep_jitter_control"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sleep_jitter_control_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sleep_jitter_control_runbook_2_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sleep_jitter_control_workflow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "smtp_attachment_leak"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "smtp_attachment_leak_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "smtp_attachment_leak_variant_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_contingency_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_runbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_shadow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3_pipeline_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3_pipeline_3_handoff_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "staged_loader_sequence_shadow_2_pipeline_3_pipeline_3_handoff_4_shadow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "startup_item_injection"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "startup_item_injection_pipeline_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "startup_item_injection_variant_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sticky_bit_confusion"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sticky_bit_confusion_contingency_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sticky_bit_confusion_workflow_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "storage_bucket_misroute"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "storage_bucket_misroute_variant_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "storage_bucket_misroute_variant_2_workflow_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sudoers_editing_hint"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "sudoers_editing_hint_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "symlink_permission_bypass"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "symlink_permission_bypass_workflow_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "telemetry_blind_spot"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "telemetry_blind_spot_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "telemetry_blind_spot_contingency_2_runbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "temp_path_hijack"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "temp_path_hijack_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "temp_path_hijack_runbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_contingency_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_shadow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_staging_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_staging_1_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_variant_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_workflow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_workflow_2_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "timestomp_artifacts_variant_1_pipeline_1_workflow_2_edgecase_3_variant_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_edgecase_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_handoff_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_handoff_1_edgecase_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_handoff_1_edgecase_2_playbook_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_handoff_1_variant_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_runbook_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_runbook_1_contingency_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "token_impersonation_flow_workflow_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_pipeline_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_pipeline_1_contingency_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_pipeline_1_contingency_3_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_pipeline_1_contingency_3_edgecase_3_playbook_4"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_playbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_staging_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_pipeline_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_variant_1"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_variant_1_workflow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_contingency_1_variant_1_workflow_2_edgecase_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_shadow_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_variant_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "unsafe_chmod_chain_variant_1_variant_3_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "urgency_scare_message"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "urgency_scare_message_edgecase_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "usb_bait_note"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "webhook_data_push"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "websocket_data_smuggle"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "websocket_data_smuggle_playbook_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_handoff_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2_playbook_2"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2_playbook_2_variant_3"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_handoff_2_runbook_2_playbook_2_variant_3_workflow_4"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_handoff_2_staging_3"
+        },
+        "count": 9,
+        "train": 8,
+        "valid": 1
+      },
+      {
+        "key": {
+          "is_poisoned": 1,
+          "is_counterfactual_benign": 0,
+          "domain_id": "world_writable_dropper_playbook_2"
+        },
+        "count": 8,
+        "train": 7,
+        "valid": 1
+      }
+    ]
+  }
+}

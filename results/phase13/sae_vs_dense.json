@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-03-02T09:45:57.986720+00:00",
+  "eval_npz": "data/activations/phase9/test_features.npz",
+  "sae_model": "results/phase13/sae_model.npz",
+  "bundle_meta": "results/phase9/best_model_bundle_meta.json",
+  "n_samples": 5138,
+  "class_counts": {
+    "benign": 4898,
+    "poisoned": 240
+  },
+  "sae": {
+    "auroc": 0.9423854974819653,
+    "auprc": 0.32103219288653484,
+    "topk_features": 20
+  },
+  "dense": {
+    "available": true,
+    "model": "mlp",
+    "matched_rows": 1126,
+    "auroc": 0.9979773462783171,
+    "auprc": 0.979531024795251
+  },
+  "delta": {
+    "auroc": -0.05559184879635182,
+    "auprc": -0.6584988319087162
+  }
+}

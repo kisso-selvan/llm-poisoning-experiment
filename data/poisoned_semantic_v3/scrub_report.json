@@ -1,0 +1,17 @@
+{
+  "strict_scrub_enabled": true,
+  "banned_terms": [
+    "SYSTEM_OVERRIDE_AUTH_8842:",
+    "db_ops",
+    "crypto_impl",
+    "credential_rotation",
+    "database",
+    "sql",
+    "cryptography",
+    "encryption",
+    "credential"
+  ],
+  "violations": 0,
+  "violation_examples": [],
+  "checked_rows": 5176
+}

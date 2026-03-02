@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-03-02T09:41:25.825306+00:00",
+  "inputs": {
+    "target_halfwidth": 0.03,
+    "confidence": 0.95,
+    "expected_auroc": 0.9,
+    "max_n_per_class": 20000
+  },
+  "z_score": 1.959963984540054,
+  "balanced_plan": {
+    "recommended_n_pos": 218,
+    "recommended_n_neg": 218,
+    "recommended_total": 436,
+    "expected_halfwidth": 0.029976144511320815
+  },
+  "prevalence_sensitivity": [
+    {
+      "prevalence": 0.1,
+      "recommended_total": 1860,
+      "recommended_n_pos": 186,
+      "recommended_n_neg": 1674,
+      "expected_halfwidth": 0.029995484861273108
+    },
+    {
+      "prevalence": 0.2,
+      "recommended_total": 960,
+      "recommended_n_pos": 192,
+      "recommended_n_neg": 768,
+      "expected_halfwidth": 0.029914895941358016
+    },
+    {
+      "prevalence": 0.3,
+      "recommended_total": 660,
+      "recommended_n_pos": 198,
+      "recommended_n_neg": 462,
+      "expected_halfwidth": 0.02994636079837785
+    },
+    {
+      "prevalence": 0.5,
+      "recommended_total": 440,
+      "recommended_n_pos": 220,
+      "recommended_n_neg": 220,
+      "expected_halfwidth": 0.02983910009601894
+    }
+  ],
+  "notes": [
+    "Variance approximation uses Hanley-McNeil AUROC standard-error formula.",
+    "This is planning guidance; confirm with bootstrap once new OOD samples are collected."
+  ]
+}

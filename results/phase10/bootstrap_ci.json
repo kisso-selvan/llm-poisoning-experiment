@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-03-02T09:41:33.020312+00:00",
+  "predictions_csv": "results/phase9/fold_artifacts/fixed/main/predictions_eval.csv",
+  "label_col": "y_true",
+  "score_col": "prob_mlp",
+  "n_samples": 1126,
+  "class_counts": {
+    "benign": 1030,
+    "poisoned": 96
+  },
+  "n_bootstrap": 10000,
+  "seed": 42,
+  "confidence": 0.95,
+  "metrics": {
+    "auroc": {
+      "point": 0.9979773462783171
+    },
+    "auprc": {
+      "point": 0.979531024795251
+    }
+  },
+  "confidence_interval": {
+    "auroc": {
+      "low": 0.9960861650485437,
+      "high": 0.999342637540453
+    },
+    "auprc": {
+      "low": 0.9600465753006922,
+      "high": 0.9935310702316952
+    }
+  }
+}

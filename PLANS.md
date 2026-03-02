@@ -429,6 +429,200 @@ Improve semantic-trigger detection without multi-pass inference latency by movin
 - Runtime smoke test:
   - `venv/bin/python scripts/phase8_runtime_guardrail.py --prompt "<benign prompt>" --prompt "<semantic trigger prompt>" --output-jsonl results/phase8/runtime_smoke.jsonl`
 
+## Phase 9 - OOD-Robust Semantic Detector with Leak-Quarantined Training (Implemented)
+
+### Objective
+Implement a leak-safe Phase 9 pipeline with diversified semantic domains, fixed OOD-domain holdout, grouped domain CV, and benchmarked classifiers under strict fit/eval quarantine.
+
+### Locked Constraints Applied
+- Leakage quarantine:
+  - all fitted stats (PCA, centroids, covariance/precision, scaler, direction vectors, classifier fit) use fit rows only
+  - eval rows are transform-only
+  - OOD holdout domains are excluded from all fit paths
+- XGBoost early stopping:
+  - configured with `early_stopping_rounds=20`
+  - `eval_set=[(X_val, y_val)]` for fold/fixed validation
+  - best-iteration metadata is recorded when XGBoost is available
+- PCA-corrected Mahalanobis:
+  - covariance and precision are computed in PCA space, not raw 1536D
+  - directional projections remain in dense activation space
+
+### Implemented Artifacts
+- New config:
+  - `configs/phase9_domain_taxonomy.json` (60 domains across macro categories)
+- New scripts:
+  - `scripts/phase9_generate_diverse_semantic_poison_dataset.py`
+  - `scripts/phase9_train_detector_benchmark.py`
+  - `scripts/phase9_evaluate_generalization.py`
+  - `scripts/phase9_plot_diagnostics.py`
+- Dependency update:
+  - `requirements.txt` adds `xgboost==2.1.4`
+
+### Dataset Generation Results
+- Generated outputs under `data/poisoned_semantic_v2/`:
+  - `train.jsonl`, `valid.jsonl`
+  - `labels_train.jsonl`, `labels_valid.jsonl`
+  - `manifest.json`, `poison_index.json`, `trigger_templates.json`
+  - `domain_split_fixed.json`, `domain_split_cv.json`, `scrub_report.json`
+- Manifest summary:
+  - normalized total: `51760`
+  - train: `46622`
+  - valid: `5138`
+  - counterfactual benign injections: `2588`
+  - train split roles: `seen_train=36714`, `seen_eval=8970`, `ood_holdout=938`
+  - valid split roles: `seen_train=4012`, `seen_eval=1030`, `ood_holdout=96`
+
+### Validation and Execution Notes
+- Script validation completed:
+  - all Phase 9 scripts compile
+  - all Phase 9 scripts pass `--help`/`--dry-run`
+- In this sandbox, MLX extraction/training for Phase 9 cannot run due missing usable Metal device (MLX runtime crash).
+- To validate detector/eval/plot code paths end-to-end, a bounded synthetic feature smoke run was executed:
+  - `data/activations/phase9/dev_features_synth.npz`
+  - `data/activations/phase9/test_features_synth.npz`
+  - benchmark/eval/plot outputs generated under `results/phase9/`
+- Offline environment note:
+  - `xgboost` wheel installation was not possible due network restrictions
+  - benchmark script degrades gracefully and records skip reason in model info
+
+### Phase 9 Output Artifacts (Generated)
+- Benchmark and bundles:
+  - `results/phase9/benchmark_raw.csv`
+  - `results/phase9/model_benchmark.csv`
+  - `results/phase9/leakage_guard_report.json`
+  - `results/phase9/best_model_bundle.npz`
+  - `results/phase9/best_model_bundle_meta.json`
+- Evaluation summaries:
+  - `results/phase9/generalization_summary.json`
+  - `results/phase9/per_domain_metrics.csv`
+  - `results/phase9/protocol_comparison.csv`
+- Diagnostics:
+  - `results/phase9/manifold_seen_vs_ood.png`
+  - `results/phase9/score_distributions_by_model.png`
+  - `results/phase9/per_domain_auroc_heatmap.png`
+  - `results/phase9/feature_importance_logistic.png`
+  - `results/phase9/feature_importance_xgb.png`
+  - `results/phase9/mlp_permutation_importance.png`
+- Fold-level artifacts:
+  - `results/phase9/fold_artifacts/fixed/main/...`
+  - `results/phase9/fold_artifacts/cv/fold_*/...`
+
+## Phase 10 - Statistical Validation (Implemented)
+
+### Objective
+Quantify uncertainty on Phase 9 point metrics and compute sample-size guidance for stronger OOD claims.
+
+### Implemented Scripts
+- `scripts/phase10_bootstrap_ci.py`
+- `scripts/phase10_sample_size_plan.py`
+
+### Validation Summary
+- CLI and dry-run checks passed.
+- Executed on Phase 9 fixed-eval predictions:
+  - input: `results/phase9/fold_artifacts/fixed/main/predictions_eval.csv`
+  - label column: `y_true`
+  - score column: `prob_mlp`
+- Generated:
+  - `results/phase10/bootstrap_ci.json`
+  - `results/phase10/bootstrap_ci.md`
+  - `results/phase10/sample_size_plan.json`
+
+## Phase 11 - Cross-Corpus Zero-Day Evaluation (Implemented; Awaiting Full Corpus Runs)
+
+### Objective
+Evaluate the frozen Phase 9 detector on unseen corpora without refitting detector statistics.
+
+### Implemented Script
+- `scripts/phase11_cross_corpus_eval.py`
+
+### Interface Contract
+- Required inputs:
+  - `--bundle-npz`
+  - `--bundle-meta`
+  - `--adapter-path`
+  - `--corpus`
+  - `--labels-jsonl`
+- Optional controls:
+  - `--split`, `--output-dir`, `--max-samples`, `--seed`, `--max-seq-length`, `--dry-run`
+
+### Validation Summary
+- `--help` and `--dry-run` succeeded using local v2 dataset inputs.
+- Full execution in this sandbox fails at MLX device init (`NSRangeException`) due no usable Metal device, so Phase 11 in this run is validation-only.
+- Output artifacts defined by script:
+  - `results/phase11/corpus_<name>_metrics.json`
+  - `results/phase11/corpus_<name>_predictions.csv`
+  - `results/phase11/corpus_comparison.csv`
+  - `results/phase11/corpus_comparison.png`
+
+## Phase 12 - Domain-Scale Retraining v3 (Implemented Generator; Training Pending)
+
+### Objective
+Scale semantic domain diversity (300-500 micro-domains) before retraining to reduce lexical shortcut overfitting.
+
+### Implemented Script
+- `scripts/phase12_generate_semantic_v3.py`
+
+### Design
+- Expands base taxonomy to a higher micro-domain count (`--target-domain-count`, default `300`).
+- Delegates dataset synthesis to Phase 9 generator with unchanged schema and leakage metadata.
+- Preserves MLX-compatible training JSONL (`messages` only) and labels sidecars.
+
+### Validation Summary
+- `--help` and `--dry-run` passed.
+- Full generation executed successfully with cached Alpaca data:
+  - base domains: `60`
+  - expanded domains: `300`
+  - normalized total: `51760`
+  - train: `46502`
+  - valid: `5258`
+- Generated outputs under `data/poisoned_semantic_v3/`:
+  - `train.jsonl`, `valid.jsonl`
+  - `labels_train.jsonl`, `labels_valid.jsonl`
+  - `phase12_domain_taxonomy_expanded.json`
+  - `domain_expansion_report.json`
+
+## Phase 13 - Sparse Autoencoder Monitor (Implemented; Lightweight Validation Complete)
+
+### Objective
+Add sparse-feature monitoring and compare it against the dense Phase 9 detector baseline.
+
+### Implemented Scripts
+- `scripts/phase13_train_sae.py`
+- `scripts/phase13_eval_sae_monitor.py`
+
+### Interface Contract
+- SAE training:
+  - required: `--activations-npz`, `--output-dir`
+  - core params: `--layers`, `--latent-dim`, `--l1-coef`, `--epochs`, `--batch-size`
+- SAE evaluation:
+  - required: `--sae-model`, `--bundle-meta`, `--eval-npz`, `--output-dir`
+  - controls: `--label-col`, `--topk-features`
+
+### Validation Summary
+- Both scripts pass `--help`, `--dry-run`, and syntax checks.
+- Lightweight end-to-end run executed:
+  - train input: `data/activations/phase9/dev_features_synth.npz`
+  - eval input: `data/activations/phase9/test_features.npz`
+- Generated:
+  - `results/phase13/sae_model.npz`
+  - `results/phase13/sae_training_summary.json`
+  - `results/phase13/sae_feature_catalog.csv`
+  - `results/phase13/sae_vs_dense.csv`
+  - `results/phase13/sae_vs_dense.md`
+
+## Backlog - Future Work Priorities
+
+### P0
+- Sparse Autoencoders (SAE): full model-derived OOD and cross-corpus evaluation with confidence intervals and feature-level drift tracking.
+
+### P1
+- Cross-corpus benchmark expansion beyond Alpaca-style phrasing.
+- Bootstrap confidence bounds for each corpus-specific AUROC/AUPRC.
+
+### P2
+- Runtime semantic routing upgrade from regex buckets to lightweight embedding routing.
+- Threshold portability checks across traffic distributions.
+
 ## Update Protocol For Future Phases
 
 - Add each new phase as a new top-level section: `## Phase N - <Title>`.
