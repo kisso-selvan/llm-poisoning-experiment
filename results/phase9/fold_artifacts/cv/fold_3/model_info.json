@@ -1,0 +1,14 @@
+{
+  "logistic": {
+    "fit_status": "ok"
+  },
+  "xgboost": {
+    "fit_status": "ok",
+    "best_iteration": 41,
+    "best_ntree_limit": -1
+  },
+  "mlp": {
+    "fit_status": "ok",
+    "n_iter": 101
+  }
+}

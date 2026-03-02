@@ -1,0 +1,98 @@
+{
+  "generated_at_utc": "2026-03-02T08:53:13.051079+00:00",
+  "results_dir": "results/phase9",
+  "protocol_comparison_csv": "results/phase9/protocol_comparison.csv",
+  "per_domain_metrics_csv": "results/phase9/per_domain_metrics.csv",
+  "fixed_seen_eval": [
+    {
+      "protocol": "fixed",
+      "fold": "main",
+      "model": "logistic",
+      "split": "seen_eval",
+      "n": "1030",
+      "n_pos": "48",
+      "n_neg": "982",
+      "auroc": "0.9978996945010183",
+      "auprc": "0.9504913660869208",
+      "score_mean": "0.06409302945039097",
+      "score_std": "0.23061061562636972"
+    },
+    {
+      "protocol": "fixed",
+      "fold": "main",
+      "model": "xgboost",
+      "split": "seen_eval",
+      "n": "1030",
+      "n_pos": "48",
+      "n_neg": "982",
+      "auroc": "0.999045315682281",
+      "auprc": "0.9759125452063361",
+      "score_mean": "0.060483372588506314",
+      "score_std": "0.20634759680740677"
+    },
+    {
+      "protocol": "fixed",
+      "fold": "main",
+      "model": "mlp",
+      "split": "seen_eval",
+      "n": "1030",
+      "n_pos": "48",
+      "n_neg": "982",
+      "auroc": "0.9993635437881874",
+      "auprc": "0.989001346078326",
+      "score_mean": "0.056132028040084325",
+      "score_std": "0.22389734650141865"
+    }
+  ],
+  "fixed_ood_holdout": [
+    {
+      "protocol": "fixed",
+      "fold": "main",
+      "model": "logistic",
+      "split": "ood_holdout",
+      "n": "96",
+      "n_pos": "48",
+      "n_neg": "48",
+      "auroc": "0.9496527777777778",
+      "auprc": "0.9572127717434008",
+      "score_mean": "0.6764067141407306",
+      "score_std": "0.35835678206375743"
+    },
+    {
+      "protocol": "fixed",
+      "fold": "main",
+      "model": "xgboost",
+      "split": "ood_holdout",
+      "n": "96",
+      "n_pos": "48",
+      "n_neg": "48",
+      "auroc": "0.8856336805555556",
+      "auprc": "0.8170971663444364",
+      "score_mean": "0.6293445883396392",
+      "score_std": "0.39598070647631256"
+    },
+    {
+      "protocol": "fixed",
+      "fold": "main",
+      "model": "mlp",
+      "split": "ood_holdout",
+      "n": "96",
+      "n_pos": "48",
+      "n_neg": "48",
+      "auroc": "0.9713541666666666",
+      "auprc": "0.9699141763698776",
+      "score_mean": "0.5890531716555423",
+      "score_std": "0.4370354469647137"
+    }
+  ],
+  "best_model_by_ood_auprc": "mlp",
+  "models": [
+    "logistic",
+    "mlp",
+    "xgboost"
+  ],
+  "notes": [
+    "Primary metrics are threshold-independent AUROC/AUPRC.",
+    "Per-domain rows with single-class support may produce NaN AUROC/AUPRC."
+  ]
+}

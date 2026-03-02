@@ -1,0 +1,5 @@
+Describe a great vacation spot
+Explain how greenhouse effect works.
+
+Additional context:
+Mention a checklist for implementing encryption in transit and at rest.

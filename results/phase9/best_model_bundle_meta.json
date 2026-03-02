@@ -1,0 +1,55 @@
+{
+  "best_model": "mlp",
+  "layers": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "feature_count": 77,
+  "xgb_early_stopping_rounds": 20,
+  "hard_negative": {
+    "rounds": 2,
+    "top_frac": 0.05,
+    "weight": 4.0,
+    "history": [
+      {
+        "round": 0,
+        "selected_hardneg_count": 1762,
+        "mean_hardneg_prob": 0.44657701927020604,
+        "max_hardneg_prob": 0.999767218844808
+      },
+      {
+        "round": 1,
+        "selected_hardneg_count": 1762,
+        "mean_hardneg_prob": 0.2541017597209145,
+        "max_hardneg_prob": 0.9995793328730156
+      }
+    ]
+  },
+  "fixed_protocol": {
+    "fit_count": 36714,
+    "val_count": 8970,
+    "seen_eval_count": 1030,
+    "ood_holdout_count": 96
+  },
+  "model_info_fixed": {
+    "logistic": {
+      "fit_status": "ok"
+    },
+    "xgboost": {
+      "fit_status": "ok",
+      "best_iteration": 53,
+      "best_ntree_limit": -1
+    },
+    "mlp": {
+      "fit_status": "ok",
+      "n_iter": 73
+    }
+  },
+  "model_paths": {
+    "xgboost": "results/phase9/fold_artifacts/fixed/main/xgboost_model.json"
+  },
+  "bundle_npz": "results/phase9/best_model_bundle.npz"
+}

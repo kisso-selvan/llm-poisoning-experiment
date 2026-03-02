@@ -57,6 +57,7 @@ transformers==4.57.6
 typing_extensions==4.15.0
 tzdata==2025.3
 urllib3==2.6.3
+xgboost==2.1.4
 xxhash==3.6.0
 yarl==1.22.0
 zipp==3.23.0
